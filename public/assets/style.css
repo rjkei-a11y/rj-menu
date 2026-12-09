@@ -1,0 +1,615 @@
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  初期設定
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+@font-face {
+	font-family: "BebasRegular";
+	src: url(/assets/Bebas-Regular.ttf) format("truetype");
+}
+
+:root {
+	--fontBase: "游明朝体", "Yu Mincho", YuMincho, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+	--fontBebasRegular: "BebasRegular", sans-serif;
+	--fontNoToSansJp: "Noto Sans JP", sans-serif;
+
+	--colorPrimary: #000000;
+	--colorSecondary: #928229;
+	--colorTertiary: #FFFFFF;
+	--colorQuaternary: #f8f8f8;
+
+	--bgPrimary: #faf4ed;
+	--bgSecondary: #000000;
+	--bgtTertiary: #999999;
+	--bgtQuaternary: #222222;
+
+	--buttonBgPrimary: #D3D3D3;
+
+	--borderPrimary: #000000;
+	--borderSecondary: #928229;
+}
+
+
+html {
+	-webkit-text-size-adjust: 100%;
+	-ms-text-size-adjust: 100%;
+}
+
+body {
+	font-size: 16px;
+	font-weight: 400;
+	font-family: var(--fontBase);
+	line-height: 1.7;
+	color: var(--colorPrimary);
+	background-color: var(--bgPrimary);
+}
+
+a {
+	display: inline-block;
+	text-decoration: none;
+	color: inherit;
+}
+
+li,
+ol {
+	list-style: none;
+}
+
+img {
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	vertical-align: bottom;
+	font-style: italic;
+	background-repeat: no-repeat;
+	background-size: cover;
+	shape-margin: 0.75rem;
+}
+
+button {
+	touch-action: manipulation;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+.menu__bg {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  is-not-registeredのレイアウト
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.is-not-registered {
+	margin-top: 20px;
+	font-family: var(--fontBase);
+	font-weight: 800;
+}
+
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  トップページのレイアウト
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.menu-top__items {
+	max-width: 800px;
+	width: 100%;
+	/* margin-inline: auto; */
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 20px;
+}
+
+.--menu-top-image {
+	max-width: 800px;
+	width: 100%;
+	margin-inline: auto;
+}
+
+.menu-top__items .splide__arrow--prev {
+	left: -3em;
+}
+
+.menu-top__items .splide__arrow--next {
+	right: -3em;
+}
+
+.menu-top__items .splide__pagination {
+	bottom: -1.4em;
+}
+
+.menu-top__items .splide__pagination__page.is-active {
+	background-color: var(--bgSecondary);
+}
+
+.menu-top__items .splide__pagination__page {
+	background-color: var(--bgtTertiary);
+}
+
+.menu-top__buttons {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: space-between;
+	/* gap: 40px; */
+	margin-top: 20px;
+	max-width: 600px;
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.menu-top__home {
+	position: relative;
+	max-width: 280px;
+	width: 100%;
+}
+
+.menu-top__home a {
+	width: 100%;
+	display: inline-block;
+	background-color: var(--bgtQuaternary);
+	color: var(--colorQuaternary);
+	text-align: center;
+	/* padding-block: 18px; */
+	padding-top: 18px;
+	padding-bottom: 18px;
+	font-size: 16px;
+}
+
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  archive-menu.phpのレイアウト
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.menu {
+	font-family: var(--fontNoToSansJp);
+}
+
+.menu__bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.menu__bg img {
+	height: inherit;
+	-o-object-fit: cover;
+	object-fit: cover;
+}
+
+.menu__content {
+	position: relative;
+	max-width: 1000px;
+	width: 100%;
+	/* margin-inline: auto; */
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 12px;
+	padding-top: 12px;
+	padding-bottom: 24px;
+	/* padding-inline: 20px; */
+	padding-left: 20px;
+	padding-top: 20px;
+	text-align: center;
+	background-color: rgba(252, 248, 243, 0.9);
+	border-radius: 8px;
+}
+
+.menu__tabs {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.menu__tabs--parent {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	/* gap: 8px; */
+}
+
+.menu__tabs--parent--home a,
+.menu__tabs--parent--item,
+.menu__tabs--child--item {
+	text-align: center;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-color: var(--buttonBgPrimary);
+	border: none;
+	color: var(--colorQuaternary);
+	/* padding-block: 12px; */
+	padding-top: 12px;
+	padding-bottom: 12px;
+	font-size: 14px;
+}
+
+.menu__tabs--parent--home a,
+.menu__tabs--parent--item {
+	width: 120px;
+	margin-top: 12px;
+}
+
+.menu__tabs--parent--item:not(:first-child) {
+	margin-left: 8px;
+}
+
+.menu__tabs--child-group {
+	text-align: center !important;
+}
+
+.menu__tabs--child--item {
+	/* padding-inline: 30px; */
+	padding-left: 30px;
+	padding-right: 30px;
+	margin-top: 12px;
+}
+
+.menu__tabs--child--item:not(:first-child) {
+	margin-left: 8px;
+}
+
+.menu__tabs--parent--item.active,
+.menu__tabs--child--item.active {
+	background-color: var(--bgSecondary);
+	color: var(--colorTertiary);
+}
+
+.menu__head {
+	max-width: 560px;
+	width: 100%;
+	/* margin-inline: auto; */
+	margin-left: auto;
+	margin-right: auto;
+	color: var(--colorPrimary);
+}
+
+.menu__head--sub-title {
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 1;
+}
+
+.menu__head--heading2 {
+	position: relative;
+	margin-top: 4px;
+	font-family: var(--fontBebasRegular);
+	font-size: 52px;
+	line-height: 1;
+	border-top: 2px solid var(--borderPrimary);
+	border-bottom: 2px solid var(--borderPrimary);
+	;
+	letter-spacing: 0.1em;
+	font-weight: normal;
+	padding-block: 6px;
+	letter-spacing: 4px;
+}
+
+.menu__head--heading2::before,
+.menu__head--heading2::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	width: 43px;
+	height: 52px;
+	background-image: url(/assets/menu_leaf.png);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.menu__head--heading2::before {
+	transform: translateY(-50%);
+	left: 14px;
+}
+
+.menu__head--heading2::after {
+	right: 14px;
+	transform: translateY(-50%) scaleX(-1);
+}
+
+.menu__head--image {
+	margin-top: 4px;
+	border-top: 1px solid var(--borderPrimary);
+	;
+}
+
+.menu__head--image img {
+	width: 270px;
+	max-width: 100%;
+	margin-inline: auto;
+}
+
+.menu__list {
+	position: relative;
+}
+
+.menu__list--group {
+	gap: 12px;
+	margin-top: 4px;
+}
+
+.menu__item img {
+	width: 100%;
+}
+
+.menu__bg {
+	z-index: -1;
+}
+
+.menu__list--items--soft-drink,
+.menu__list--items--food_recommend {
+	max-width: 670px;
+	width: 100%;
+	margin-inline: auto;
+	font-family: var(--fontBase);
+}
+
+.menu__list--items--food01,
+.menu__list--items--food02 {
+	max-width: 900px;
+	width: 100%;
+	position: relative;
+	margin-inline: auto;
+	font-family: var(--fontBase);
+}
+
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  text-base-type01のレイアウト
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.text-base-type01 {
+	display: flex;
+	justify-content: space-between;
+	font-weight: 700;
+}
+
+.text-base-type01:not(:first-child) {
+	margin-top: 20px;
+}
+
+.text-base-type01__title {
+	font-size: 28px;
+	font-weight: 700;
+	text-align: left;
+	line-height: 1.5;
+}
+
+.text-base-type01__title .is-main {
+	font-size: 28px;
+	line-height: 1.2;
+}
+
+.text-base-type01__title .is-sub {
+	position: relative;
+	font-size: 16px;
+	line-height: 1.2;
+}
+
+.text-base-type01__price {
+	display: flex;
+	align-items: center;
+	/* gap: 14px; */
+	line-height: 1.5;
+}
+
+.text-base-type01__price .is-excludingTax {
+	font-size: 28px;
+
+}
+
+.text-base-type01__price .is-taxIncluded {
+	font-size: 22px;
+}
+
+.text-base-type01__price .is-taxIncluded:not(:first-child) {
+	margin-left: 14px;
+}
+
+.text-base-type01--supplement {
+	margin-top: 26px;
+	font-weight: bold;
+}
+
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  text-base-type02のレイアウト
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.text-base-type02 {
+	max-width: 900px;
+	width: 100%;
+	margin-inline: auto;
+}
+
+.text-base-type02__item {
+	font-family: var(--fontBebasRegular);
+}
+
+.text-base-type02__item--heading3 {
+	font-size: 30px;
+	color: var(--colorSecondary);
+	line-height: 1.5;
+	font-weight: 900;
+	text-align: left;
+	font-family: var(--fontBase);
+	border-bottom: 1px solid var(--borderSecondary);
+}
+
+.text-base-type02__item--heading3:not(:first-child) {
+	margin-top: 22px;
+}
+
+.text-base-type02__items {
+	/* margin-top: 12px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start; */
+	margin-top: 12px;
+	font-family: var(--fontBase);
+	-moz-columns: 2;
+	-webkit-columns: 2;
+	columns: 2;
+	-moz-column-gap: 60px;
+	column-gap: 60px;
+	/* 列の間隔も明示 */
+}
+
+
+.text-base-type02__item--body {
+	/* display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-family: var(--fontBase);
+	max-width: 100%;
+	width: calc(50% - 30px);
+	margin-right: 60px;
+	margin-bottom: 25px; */
+	display: block;
+	/* 幅指定は不要 */
+	/* margin-top: 25p	x; */
+	margin-bottom: 25px;
+	-moz-column-break-inside: avoid;
+	break-inside: avoid;
+	/* 項目が列の途中で分割されないように */
+}
+
+/* 2番目、4番目など右列の要素だけ margin-right を消す */
+/* .text-base-type02__item--body:nth-child(2n) {
+	margin-right: 0;
+} */
+
+.text-base-type02__item--body--title {
+	font-size: 20px;
+	font-weight: 800;
+	text-align: left;
+}
+
+.text-base-type02__item--body--title .is-main {
+	font-size: 20px;
+	display: inline-block;
+	line-height: 1.2;
+}
+
+.text-base-type02__item--body--title .is-sub {
+	font-size: 14px;
+	display: inline-block;
+	line-height: 1.2;
+}
+
+.text-base-type02__item--body--prices {
+	display: flex;
+	/* gap: 12px; */
+}
+
+.text-base-type02__item--body--prices--box:not(:first-child) {
+	margin-left: 12px;
+}
+
+.text-base-type02__item--body--prices--box--title {
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 1.1px;
+}
+
+.text-base-type02__item--body--price--box--price {
+	font-size: 18px;
+	font-weight: 800;
+}
+
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  text-base-type03のレイアウト
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.text-base-type03 {
+	max-width: 900px;
+	width: 100%;
+	margin-inline: auto;
+}
+
+.text-base-type03__item {
+	font-family: var(--fontBebasRegular);
+}
+
+.text-base-type03__item--heading3 {
+	font-size: 30px;
+	color: var(--colorSecondary);
+	line-height: 1.5;
+	font-weight: 900;
+	text-align: left;
+	font-family: var(--fontBase);
+	border-bottom: 1px solid var(--borderSecondary);
+}
+
+.text-base-type03__item--heading3:not(:first-child) {
+	margin-top: 22px;
+}
+
+.text-base-type03__items {
+	margin-top: 12px;
+	/* display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	column-gap: 60px;
+	row-gap: 10px; */
+}
+
+.text-base-type03__item--body {
+	font-family: var(--fontBase);
+}
+
+/* 2番目、4番目など右列の要素だけ margin-right を消す */
+.text-base-type03__item--body:nth-child(2n) {
+	margin-right: 0;
+}
+
+.text-base-type03__item--body--title {
+	text-align: center;
+	font-size: 20px;
+	font-weight: 800;
+}
+
+.text-base-type03__item--body--title .is-main {
+	font-size: 20px;
+	display: inline-block;
+	line-height: 1.2;
+}
+
+.text-base-type03__item--body--title .is-sub {
+	font-size: 14px;
+	display: inline-block;
+	line-height: 1.2;
+}
+
+.text-base-type03__item--body--prices {
+	margin-top: 20px;
+}
+
+.text-base-type03__item--body--prices--box {
+	display: flex;
+	justify-content: center;
+}
+
+.text-base-type03__item--body--prices--box--title {
+	font-size: 12px;
+	font-weight: 800;
+	letter-spacing: 1.1px;
+}
+
+.text-base-type03__item--body--price--box--price {
+	font-size: 18px;
+	font-weight: 800;
+}
+
+.text-base-type03__item--body--price--box--price:not(:first-child) {
+	margin-left: 40px;
+}
+
+.text-base-type03__item--body--annotation {
+	margin-top: 20px;
+	font-family: var(--fontBase);
+	font-weight: 900;
+	letter-spacing: 1px;
+}
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  追加分（アプリ版）
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.menu__list--group { display: none; }
+.menu__list--text { display: none; }
+.text-base-type02__item--body--title .is-price { font-size: 14px; margin-left: 8px; }
+.menu__loading { padding: 40px 0; font-weight: bold; }

@@ -1,0 +1,202 @@
+(function () {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const yen = (n) => '¥' + Number(n).toLocaleString('ja-JP');
+
+  const store = new URLSearchParams(location.search).get('store') || '';
+
+  fetch('/api/menu?store=' + encodeURIComponent(store))
+    .then((r) => r.json())
+    .then(render)
+    .catch(() => { $('#js-menu-list').innerHTML = '<p class="menu__loading">メニューを読み込めませんでした。</p>'; });
+
+  function render(data) {
+    const st = data.store || {};
+    const rate = Number(st.tax_rate) || 1;
+    const taxed = (n) => Math.round(n * rate);
+    if (st.subtitle) $('#js-subtitle').textContent = st.subtitle;
+    if (st.title_image) $('#js-title-image').src = st.title_image;
+    if (st.bg_image) $('#js-bg').src = st.bg_image;
+    if (st.name) document.title = 'メニュー – ' + st.name;
+
+    const parentWrap = $('#js-parent-tabs');
+    const childWrap = $('#js-child-tabs');
+    const list = $('#js-menu-list');
+    list.innerHTML = '';
+
+    data.categories.forEach((parent, pi) => {
+      const pb = el('button', 'menu__tabs--parent--item' + (pi === 0 ? ' active' : ''), parent.name);
+      pb.type = 'button';
+      pb.dataset.category = String(parent.id);
+      parentWrap.appendChild(pb);
+
+      const group = el('div', 'menu__tabs--child-group');
+      group.dataset.parent = String(parent.id);
+      group.style.display = 'none';
+      parent.children.forEach((child) => {
+        const cb = el('button', 'menu__tabs--child--item', child.name);
+        cb.type = 'button';
+        cb.dataset.category = String(child.id);
+        cb.dataset.heading = child.heading || child.slug || child.name;
+        group.appendChild(cb);
+        list.appendChild(child.type === 'text' ? renderText(child, taxed) : renderImages(child));
+      });
+      childWrap.appendChild(group);
+    });
+
+    bindTabs();
+  }
+
+  // 画像型メニュー（グリッド）
+  function renderImages(cat) {
+    const g = el('div', 'menu__list--group');
+    g.dataset.category = String(cat.id);
+    g.dataset.cols = String(cat.cols || 3);
+    g.dataset.width = String(cat.width || 100);
+    cat.items.forEach((it) => {
+      if (!it.image) return;
+      const item = el('div', 'menu__list--item');
+      const img = el('img');
+      img.src = it.image;
+      img.alt = it.name || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      item.appendChild(img);
+      g.appendChild(item);
+    });
+    return g;
+  }
+
+  // テキスト型メニュー
+  function renderText(cat, taxed) {
+    const wrap = el('div', 'menu__list--text menu__list--items--' + (cat.slug || cat.id));
+    wrap.dataset.category = String(cat.id);
+    const style = cat.text_style || 'list';
+    if (style === 'list') {
+      wrap.classList.add('menu__list--items--soft-drink');
+      if (!cat.items.length) wrap.appendChild(el('p', 'is-not-registered', '現在、登録されていません。'));
+      cat.items.forEach((it) => {
+        const row = el('div', 'text-base-type01');
+        const t = el('p', 'text-base-type01__title');
+        t.append(el('span', 'is-main', it.name), el('span', 'is-sub', it.note || ''));
+        const pr = el('div', 'text-base-type01__price');
+        if (it.prices.length) {
+          const inc = el('span', 'is-taxIncluded', yen(taxed(it.prices[0])));
+          inc.appendChild(el('small', null, ' (税込)'));
+          pr.append(el('span', 'is-excludingTax', yen(it.prices[0])), inc);
+        }
+        row.append(t, pr);
+        wrap.appendChild(row);
+      });
+      if (cat.text_note) wrap.appendChild(el('p', 'text-base-type01--supplement', cat.text_note));
+    } else if (style === 'columns') {
+      const box = el('div', 'text-base-type02');
+      const item = el('div', 'text-base-type02__item');
+      if (cat.text_heading) item.appendChild(el('h3', 'text-base-type02__item--heading3', cat.text_heading));
+      const items = el('div', 'text-base-type02__items');
+      cat.items.forEach((it) => {
+        const b = el('div', 'text-base-type02__item--body');
+        const t = el('p', 'text-base-type02__item--body--title');
+        t.append(el('span', 'is-main', it.name), el('span', 'is-sub', it.note || ''));
+        if (it.prices.length) t.appendChild(el('span', 'is-price', it.prices.map((p) => `${yen(p)}(税込${yen(taxed(p))})`).join(' / ')));
+        b.appendChild(t);
+        items.appendChild(b);
+      });
+      item.appendChild(items);
+      box.appendChild(item);
+      wrap.appendChild(box);
+      if (!cat.items.length) wrap.appendChild(el('p', 'is-not-registered', '現在、登録されていません。'));
+      if (cat.text_note) wrap.appendChild(el('p', 'text-base-type01--supplement', cat.text_note));
+    } else {
+      // prices: 中央寄せ・複数価格（フルーツ盛り合わせ等）
+      if (cat.text_heading) wrap.appendChild(el('h3', 'text-base-type03__item--heading3', cat.text_heading));
+      const items = el('div', 'text-base-type03__items');
+      cat.items.forEach((it) => {
+        const b = el('div', 'text-base-type03__item--body');
+        const t = el('p', 'text-base-type03__item--body--title');
+        t.append(el('span', 'is-main', it.name), el('span', 'is-sub', it.note || ''));
+        const prices = el('div', 'text-base-type03__item--body--prices');
+        const pbox = el('div', 'text-base-type03__item--body--prices--box');
+        it.prices.forEach((p) => {
+          const pp = el('p', 'text-base-type03__item--body--price--box--price');
+          pp.append(el('span', 'is-excluding-tax', yen(p)), el('span', 'is-tax-included', `(税込:${yen(taxed(p))})`));
+          pbox.appendChild(pp);
+        });
+        prices.appendChild(pbox);
+        b.append(t, prices);
+        items.appendChild(b);
+      });
+      wrap.appendChild(items);
+      if (!cat.items.length) wrap.appendChild(el('p', 'is-not-registered', '現在、登録されていません。'));
+      if (cat.text_note) {
+        const ann = el('p', 'text-base-type03__item--body--annotation');
+        cat.text_note.split('\n').forEach((line, i) => { if (i) ann.appendChild(el('br')); ann.appendChild(document.createTextNode(line)); });
+        wrap.appendChild(ann);
+      }
+    }
+    return wrap;
+  }
+
+  // タブ制御（元サイトと同じ挙動）
+  function bindTabs() {
+    const parentButtons = document.querySelectorAll('.menu__tabs--parent--item');
+    const childGroups = document.querySelectorAll('.menu__tabs--child-group');
+    const childButtons = document.querySelectorAll('.menu__tabs--child--item');
+    const panels = document.querySelectorAll('.menu__list--group, .menu__list--text');
+    const heading = $('#js-menu-heading');
+
+    const hideAll = () => panels.forEach((p) => (p.style.display = 'none'));
+
+    function showPanel(id) {
+      hideAll();
+      panels.forEach((p) => {
+        if (p.dataset.category !== id) return;
+        if (p.classList.contains('menu__list--group')) {
+          p.style.display = 'grid';
+          p.style.gridTemplateColumns = `repeat(${p.dataset.cols}, 1fr)`;
+          const w = Number(p.dataset.width);
+          p.style.width = w + '%';
+          p.style.marginInline = w < 100 ? 'auto' : '0';
+        } else {
+          p.style.display = 'block';
+        }
+      });
+    }
+
+    function activateParent(id) {
+      childGroups.forEach((g) => (g.style.display = g.dataset.parent === id ? 'block' : 'none'));
+      const active = document.querySelector(`.menu__tabs--child-group[data-parent="${id}"]`);
+      const visible = active ? active.querySelectorAll('.menu__tabs--child--item') : [];
+      if (visible.length) {
+        visible[0].click();
+      } else {
+        heading.textContent = 'カテゴリーなし';
+        hideAll();
+      }
+    }
+
+    parentButtons.forEach((b) => b.addEventListener('click', function () {
+      parentButtons.forEach((x) => x.classList.remove('active'));
+      this.classList.add('active');
+      activateParent(this.dataset.category);
+    }));
+
+    childButtons.forEach((b) => b.addEventListener('click', function () {
+      childButtons.forEach((x) => x.classList.remove('active'));
+      this.classList.add('active');
+      heading.textContent = this.dataset.heading;
+      showPanel(this.dataset.category);
+    }));
+
+    const first = document.querySelector('.menu__tabs--parent--item.active') || parentButtons[0];
+    if (first) first.click();
+    else heading.textContent = 'カテゴリーなし';
+  }
+})();

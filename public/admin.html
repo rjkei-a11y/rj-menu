@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>メニュー管理</title>
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login__box">
+    <h1>メニュー管理</h1>
+    <label>パスワード<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <button class="btn btn--primary" type="submit">ログイン</button>
+    <p class="err" id="login-err"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <strong>メニュー管理</strong>
+    <nav>
+      <button class="tab is-active" data-view="menu">メニュー</button>
+      <button class="tab" data-view="stores">店舗設定</button>
+    </nav>
+    <div class="topbar__right">
+      <select id="preview-store" title="プレビューする店舗"></select>
+      <a id="preview-link" class="btn" target="_blank" rel="noopener">公開ページを見る ↗</a>
+      <a class="btn" href="/api/admin/export">バックアップ</a>
+      <button class="btn" id="logout">ログアウト</button>
+    </div>
+  </header>
+
+  <section id="view-menu" class="layout">
+    <aside class="side">
+      <div class="side__head">
+        <span>カテゴリ</span>
+        <button class="btn btn--sm" id="add-parent">＋ 大分類</button>
+      </div>
+      <ul id="tree" class="tree"></ul>
+    </aside>
+    <main id="editor" class="editor"><p class="muted">左のカテゴリを選択してください。</p></main>
+  </section>
+
+  <section id="view-stores" class="stores" hidden></section>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/assets/admin.js"></script>
+</body>
+</html>
