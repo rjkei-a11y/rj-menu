@@ -47,4 +47,4 @@ data/menu.json      メニューデータ
 uploads/            メニュー画像
 ```
 
-サーバー版（Node.js + 管理画面パスワード方式）は `server-version` タグに残してあります。
+サーバー版（Node.js + 管理画面パスワード方式）は `server-version` ブランチに残してあります。
