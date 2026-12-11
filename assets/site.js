@@ -118,12 +118,23 @@
     const entry = data.dayStatus[name];
     const status = entry && (entry.timestamp || 0) >= since ? entry.status : null;
     if (status === 'off' || status === 'paid_off') return { off: true };
-    // 卓管理アプリが「本日出勤の内訳」と同じ判定（同伴・ヘアメ反映済み）で公開している今日の時刻を優先。
-    // 今日分が無ければ出勤時間管理シートの時間。同伴かどうかは表示せず、出勤時間として見せる
+    // 卓管理アプリが公開している今日の時刻（通常の出勤時間・同伴・半休を反映済み）を優先。
+    // 今日分が無ければ出勤時間管理シートの時間。同伴・半休かどうかは表示せず、出勤時間として見せる
+    if (cfg.show_shift === false) return { time: '' };
     const r = data.ready;
     const today = r && (r.updatedAt || 0) >= since && r.times ? r.times[name] : '';
-    if (status === 'half_off') return { time: cfg.show_shift === false ? '' : today || '22:30', note: '半休' };
-    return { time: cfg.show_shift === false ? '' : today || data.shiftStart[name] || '' };
+    const time = today || (status === 'half_off' ? '22:30' : data.shiftStart[name] || '');
+    // 出勤時刻を過ぎたら時間は出さない
+    return { time: time && !isPast(time) ? time : '' };
+  }
+
+  // 深夜営業を考慮した比較（0〜5時台は前日の続きとして24時以降に回す）。JST固定
+  function isPast(hhmm) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm);
+    if (!m) return false;
+    const toMin = (h, mi) => (h < 6 ? h + 24 : h) * 60 + mi;
+    const now = new Date(Date.now() + 9 * 3600000);
+    return toMin(now.getUTCHours(), now.getUTCMinutes()) >= toMin(Number(m[1]), Number(m[2]));
   }
 
   function applyAttendance(site, cfg, data) {
@@ -134,8 +145,9 @@
         const badge = node.querySelector('.js-attendance');
         if (!badge) return;
         badge.className = 'attendance js-attendance' + (a && a.off ? ' is-off' : '');
-        badge.textContent = !a ? '' : a.off ? '本日お休み' : a.time ? `${a.time}〜 出勤${a.note ? '（' + a.note + '）' : ''}` : '';
-        badge.hidden = !badge.textContent;
+        badge.textContent = !a ? '' : a.off ? '本日お休み' : a.time ? `${a.time}〜 出勤` : '';
+        // 一覧では行の高さがそろうよう、連動中は空でも場所を残す
+        badge.hidden = node.tagName === 'LI' ? !a : !badge.textContent;
       });
     });
   }

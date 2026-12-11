@@ -102,6 +102,7 @@ header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10
 
 /* 卓管理アプリ連動：本日の休み・出勤時間 */
 .attendance { width: 100%; margin-top: 2px; font-size: clamp(9px, 1.3vw, 13px); font-weight: 700; line-height: 1.4; color: #a39057; text-align: center; letter-spacing: .04em; }
+.staffList-item .attendance { min-height: 1.4em; }
 .attendance.is-off { color: #6f9cc0; }
 .profileWrap .attendance { text-align: left; font-size: 15px; margin: -18px 0 18px; }
 .rankingThum { position: relative; overflow: hidden; }
