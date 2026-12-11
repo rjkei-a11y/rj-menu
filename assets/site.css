@@ -46,12 +46,13 @@ header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10
 
 /* staff list */
 .staffList { display: flex; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; align-content: flex-start; }
-.staffList-item { width: 25%; padding: 0 5px; margin-bottom: 50px; }
-.staffList-item > a { display: block; width: fit-content; max-width: 200px; margin: 0 auto; }
-.staffList-item .rankingThum img { aspect-ratio: 466 / 700; object-fit: cover; vertical-align: baseline; }
-.staffList-item__body { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 4px; }
-.staffList-item .name { font-size: 18px; font-weight: 600; line-height: 1.5; color: #111; text-align: center; }
-.staffList-item .name span { margin-left: 6px; font-size: 13px; font-weight: 500; }
+/* 画面サイズに関係なく常に1行4人。写真・文字は画面幅に合わせて伸縮 */
+.staffList-item { width: 25%; padding: 0 clamp(3px, 1vw, 5px); margin-bottom: clamp(18px, 5vw, 50px); }
+.staffList-item > a { display: block; width: 100%; max-width: 200px; margin: 0 auto; }
+.staffList-item .rankingThum img { display: block; width: 100%; aspect-ratio: 466 / 700; object-fit: cover; }
+.staffList-item__body { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 4px; margin-top: clamp(2px, .6vw, 6px); }
+.staffList-item .name { font-size: clamp(11px, 1.8vw, 18px); font-weight: 600; line-height: 1.4; color: #111; text-align: center; word-break: break-all; }
+.staffList-item .name span { margin-left: 4px; font-size: clamp(8px, 1.3vw, 13px); font-weight: 500; }
 
 /* staff detail */
 .commonInr { display: flex; flex-wrap: wrap; max-width: 800px; margin: auto; }
@@ -93,21 +94,27 @@ header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10
 .nomalBtn a:hover { color: #fff; opacity: .85; }
 
 @media only screen and (max-width: 768px) {
-  .staffList-item { width: 50%; }
   .staffPhotoListWrap, .profileWrap { width: 100%; }
   header .logo img { max-width: 160px; }
 }
 
 /* 卓管理アプリ連動：本日の休み・出勤時間 */
-.attendance { width: 100%; margin-top: 2px; font-size: 13px; font-weight: 700; line-height: 1.4; color: #a39057; text-align: center; letter-spacing: .04em; }
-.attendance.is-off { color: #888; }
+.attendance { width: 100%; margin-top: 2px; font-size: clamp(9px, 1.3vw, 13px); font-weight: 700; line-height: 1.4; color: #a39057; text-align: center; letter-spacing: .04em; }
+.attendance.is-off { color: #6f9cc0; }
 .profileWrap .attendance { text-align: left; font-size: 15px; margin: -18px 0 18px; }
-.rankingThum { position: relative; }
+.rankingThum { position: relative; overflow: hidden; }
+/* お休み：写真に淡い水色を重ねる（色味は少し残す） */
+.rankingThum::after, .slider::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(180deg, rgba(190, 225, 248, .35) 0%, rgba(150, 200, 238, .55) 100%);
+}
+.staffList-item.is-off .rankingThum::after, article.is-off .slider::after { opacity: 1; }
+.staffList-item.is-off .rankingThum img, article.is-off .slider img { filter: saturate(.35) brightness(1.08); }
 .offLabel {
-  display: none; position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 0;
-  background: rgba(0, 0, 0, .55); color: #fff; font-size: 14px; font-weight: 700; text-align: center; line-height: 1.4; letter-spacing: .1em;
+  display: none; position: absolute; z-index: 1; left: 50%; bottom: 8%; transform: translateX(-50%);
+  padding: .35em 1em; white-space: nowrap; border-radius: 999px;
+  background: rgba(255, 255, 255, .92); color: #4f88b8; box-shadow: 0 1px 4px rgba(60, 110, 150, .25);
+  font-size: clamp(8px, 1.3vw, 13px); font-weight: 700; line-height: 1.3; letter-spacing: .08em;
 }
 .staffList-item.is-off .offLabel { display: block; }
-.staffList-item.is-off .rankingThum img { filter: grayscale(100%); opacity: .5; }
-.staffList-item.is-off .name { color: #999; }
-article.is-off .slider img { filter: grayscale(100%); opacity: .6; }
+.staffList-item.is-off .name { color: #6f8ea8; }
