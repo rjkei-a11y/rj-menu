@@ -303,21 +303,23 @@
     const box = el('div', 'profileBox');
     box.appendChild(el('h3', 'inrTtl en bold', 'PROFILE'));
     const list = el('ul', 'profileList');
-    const add = (label, value) => { if (value) list.appendChild(el('li', null, `${label} : ${value}`)); };
-    add('誕生日', s.birthday ? s.birthday.split('-').join(' - ') : '');
-    add('年齢', ageText(s));
-    add('身長', s.height ? s.height + ' cm' : '');
-    add('血液型', s.blood);
-    add('出身地', s.birthplace);
-    add('趣味・特技', s.hobby);
-    add('メッセージ', s.message);
+    // 元サイトと同じく、未記載の項目も見出しは表示する（例：「年齢 : 歳」「身長 : cm」「血液型 :」）
+    const add = (label, value) => list.appendChild(el('li', null, `${label} : ${value}`.trimEnd()));
+    add('誕生日', s.birthday ? s.birthday.split('-').join(' - ') : '- -');
+    add('年齢', ageText(s) || '歳');
+    add('身長', (s.height ? s.height + ' ' : '') + 'cm');
+    add('血液型', s.blood || '');
+    add('出身地', s.birthplace || '');
+    add('趣味・特技', s.hobby || '');
+    add('メッセージ', s.message || '');
+    const ig = el('li', 'instagramImg', 'Instagram :');
+    list.appendChild(ig);
     if (s.instagram_qr) {
-      const li = el('li', 'instagramImg', 'Instagram :');
+      const li = ig;
       const img = el('img');
       img.src = url(s.instagram_qr);
       img.alt = 'Instagram QR';
       li.appendChild(img);
-      list.appendChild(li);
     }
     box.appendChild(list);
     pw.appendChild(box);
