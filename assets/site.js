@@ -122,7 +122,10 @@
     // 今日分が無ければ出勤時間管理シートの時間。同伴・半休かどうかは表示せず、出勤時間として見せる
     if (cfg.show_shift === false) return { time: '' };
     const r = data.ready;
-    const today = r && (r.updatedAt || 0) >= since && r.times ? r.times[name] : '';
+    const fresh = r && (r.updatedAt || 0) >= since;
+    // 出勤済み（内勤が早出の印を付けた・接客中）の人は、出勤時間を出さない
+    if (fresh && r.arrived && r.arrived[name]) return { time: '' };
+    const today = fresh && r.times ? r.times[name] : '';
     const time = today || (status === 'half_off' ? '22:30' : data.shiftStart[name] || '');
     // 出勤時刻を過ぎたら時間は出さない
     return { time: time && !isPast(time) ? time : '' };
