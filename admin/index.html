@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>メニュー管理</title>
+<title>サイト管理</title>
 <link rel="stylesheet" href="../assets/admin.css">
 </head>
 <body>
 <div id="login" class="login" hidden>
   <form id="login-form" class="login__box">
-    <h1>メニュー管理</h1>
+    <h1>サイト管理</h1>
     <p class="help" style="margin:0 0 14px">保存先: <b id="repo-name"></b><br>GitHubで発行した「アクセストークン」を入力してください。この端末のブラウザに記憶されます。</p>
     <label>アクセストークン<input type="password" name="token" autocomplete="off" required autofocus placeholder="github_pat_…"></label>
     <button class="btn btn--primary" type="submit">ログイン</button>
@@ -20,21 +20,38 @@
 
 <div id="app" class="app" hidden>
   <header class="topbar">
-    <strong>メニュー管理</strong>
+    <strong>サイト管理</strong>
     <nav>
-      <button class="tab is-active" data-view="menu">メニュー</button>
-      <button class="tab" data-view="stores">店舗設定</button>
+      <button class="tab is-active" data-view="staff">スタッフ</button>
+      <button class="tab" data-view="system">料金システム</button>
+      <button class="tab" data-view="menu">ドリンク・フード</button>
+      <button class="tab" data-view="shop">トップ設定</button>
+      <button class="tab" data-view="stores">メニュー店舗設定</button>
     </nav>
     <div class="topbar__right">
       <span id="dirty" class="dirty" hidden>未保存の変更があります</span>
       <button class="btn btn--primary" id="publish" disabled>保存して公開</button>
-      <select id="preview-store" title="プレビューする店舗"></select>
-      <a id="preview-link" class="btn" target="_blank" rel="noopener">公開ページ ↗</a>
+      <select id="preview-store" title="メニューの店舗" hidden></select>
+      <a id="preview-link" class="btn" href="../" target="_blank" rel="noopener">公開ページ ↗</a>
       <button class="btn" id="logout">ログアウト</button>
     </div>
   </header>
 
-  <section id="view-menu" class="layout">
+  <section id="view-staff" class="layout">
+    <aside class="side">
+      <div class="side__head">
+        <span>スタッフ</span>
+        <button class="btn btn--sm" id="add-staff">＋ 追加</button>
+      </div>
+      <ul id="staff-list" class="slist"></ul>
+    </aside>
+    <main id="staff-editor" class="editor"><p class="muted">左のスタッフを選択してください。</p></main>
+  </section>
+
+  <section id="view-system" class="stores" hidden></section>
+  <section id="view-shop" class="stores" hidden></section>
+
+  <section id="view-menu" class="layout" hidden>
     <aside class="side">
       <div class="side__head">
         <span>カテゴリ</span>

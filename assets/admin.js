@@ -4,7 +4,8 @@
   // ===== 設定 =====
   const REPO = 'rjkei-a11y/rj-menu'; // 保存先リポジトリ
   const BRANCH = 'main';
-  const DATA_PATH = 'data/menu.json';
+  const DATA_PATH = 'data/menu.json'; // ドリンク・フードメニュー
+  const SITE_PATH = 'data/site.json'; // トップ・料金システム・スタッフ
   const MAX_IMAGE_SIDE = 1800; // これより大きい画像は縮小して保存
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -14,6 +15,8 @@
 
   const state = {
     data: null,        // menu.json の中身
+    site: null,        // site.json の中身
+    staffSel: null,    // 選択中スタッフID
     selected: null,    // 選択中カテゴリID
     pending: new Map(),// 未保存の画像: path -> { base64, url }
     dirty: false,
@@ -36,8 +39,8 @@
   const b64utf8 = (str) => btoa(unescape(encodeURIComponent(str)));
   const utf8b64 = (b64) => decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
 
-  async function loadData() {
-    const f = await gh('GET', `/contents/${DATA_PATH}?ref=${BRANCH}&t=${Date.now()}`);
+  async function loadJson(path) {
+    const f = await gh('GET', `/contents/${path}?ref=${BRANCH}&t=${Date.now()}`);
     return JSON.parse(utf8b64(f.content));
   }
 
@@ -50,11 +53,13 @@
       const blob = await gh('POST', '/git/blobs', { content: p.base64, encoding: 'base64' });
       tree.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
     }
-    const json = JSON.stringify(state.data, null, 1) + '\n';
-    const blob = await gh('POST', '/git/blobs', { content: b64utf8(json), encoding: 'base64' });
-    tree.push({ path: DATA_PATH, mode: '100644', type: 'blob', sha: blob.sha });
+    for (const [path, obj] of [[DATA_PATH, state.data], [SITE_PATH, state.site]]) {
+      const json = JSON.stringify(obj, null, 1) + '\n';
+      const blob = await gh('POST', '/git/blobs', { content: b64utf8(json), encoding: 'base64' });
+      tree.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
     const newTree = await gh('POST', '/git/trees', { base_tree: head.tree.sha, tree });
-    const commit = await gh('POST', '/git/commits', { message: 'メニューを更新（管理画面）', tree: newTree.sha, parents: [ref.object.sha] });
+    const commit = await gh('POST', '/git/commits', { message: 'サイトを更新（管理画面）', tree: newTree.sha, parents: [ref.object.sha] });
     await gh('PATCH', `/git/refs/heads/${BRANCH}`, { sha: commit.sha });
   }
 
@@ -62,6 +67,9 @@
     const s = new Set();
     for (const st of state.data.stores) { s.add(st.title_image); s.add(st.bg_image); }
     for (const p of state.data.categories) for (const c of p.children) for (const i of c.items) if (i.image) s.add(i.image);
+    const sh = state.site.shop;
+    [sh.header_logo, sh.center_logo, sh.bg_image, sh.default_photo].forEach((x) => s.add(x));
+    for (const st of state.site.staff) { s.add(st.thumb); s.add(st.instagram_qr); st.photos.forEach((x) => s.add(x)); }
     return s;
   }
 
@@ -155,7 +163,7 @@
     if (!token()) return showLogin();
     try {
       $('#login-err').textContent = '読み込み中…';
-      state.data = await loadData();
+      [state.data, state.site] = await Promise.all([loadJson(DATA_PATH), loadJson(SITE_PATH)]);
     } catch (e) {
       localStorage.removeItem('menu_gh_token');
       return showLogin(e.message);
@@ -185,19 +193,25 @@
   }));
 
   // ---------- 画面 ----------
+  const VIEWS = {
+    staff: () => { renderStaffList(); renderStaffEditor(); },
+    system: () => renderSystem(),
+    menu: () => { renderTree(); renderEditor(); },
+    shop: () => renderShop(),
+    stores: () => renderStores(),
+  };
+  let currentView = 'staff';
   function renderAll() {
     renderPreviewSelect();
-    renderTree();
-    renderEditor();
-    if (!$('#view-stores').hidden) renderStores();
+    VIEWS[currentView]();
   }
   function changed() { markDirty(); renderAll(); }
 
   $$('.tab').forEach((b) => b.addEventListener('click', () => {
+    currentView = b.dataset.view;
     $$('.tab').forEach((x) => x.classList.toggle('is-active', x === b));
-    $('#view-menu').hidden = b.dataset.view !== 'menu';
-    $('#view-stores').hidden = b.dataset.view !== 'stores';
-    if (b.dataset.view === 'stores') renderStores();
+    Object.keys(VIEWS).forEach((v) => ($('#view-' + v).hidden = v !== currentView));
+    renderAll();
   }));
   function renderPreviewSelect() {
     const sel = $('#preview-store');
@@ -206,7 +220,11 @@
     if (cur && state.data.stores.some((s) => s.slug === cur)) sel.value = cur;
     updatePreviewLink();
   }
-  function updatePreviewLink() { $('#preview-link').href = '../?store=' + encodeURIComponent($('#preview-store').value); }
+  function updatePreviewLink() {
+    const menu = '../menu/?store=' + encodeURIComponent($('#preview-store').value);
+    const paths = { staff: '../staff/', system: '../system/', menu, shop: '../', stores: menu };
+    $('#preview-link').href = paths[currentView] || '../';
+  }
   $('#preview-store').addEventListener('change', () => { updatePreviewLink(); renderEditor(); });
 
   // ---------- カテゴリツリー ----------
@@ -478,7 +496,7 @@
     v.innerHTML = state.data.stores.map((s, si) => `
       <div class="card store" data-i="${si}">
         <h2>${esc(s.name || s.slug)}<span class="spacer"></span>
-          <a class="btn btn--sm" href="../?store=${encodeURIComponent(s.slug)}" target="_blank" rel="noopener">公開ページ ↗</a>
+          <a class="btn btn--sm" href="../menu/?store=${encodeURIComponent(s.slug)}" target="_blank" rel="noopener">公開ページ ↗</a>
           <button class="btn btn--sm btn--danger" data-del ${state.data.stores.length < 2 ? 'disabled' : ''}>削除</button></h2>
         <form>
           <div class="grid2">
@@ -531,6 +549,284 @@
       state.data.stores.push({ slug, name: slug, subtitle: base.subtitle || '', title_image: base.title_image || '', bg_image: base.bg_image || '', tax_rate: base.tax_rate || 1.1 });
       changed();
     });
+  }
+
+  // =====================================================================
+  //  スタッフ
+  // =====================================================================
+  const STAFF_FIELDS = [
+    ['name', '名前（一覧・詳細に表示）', 'text'],
+    ['name_en', '名前の英字表記（名前の横に小さく表示・任意）', 'text'],
+    ['position', '役職（名前の上に表示・任意）', 'text'],
+    ['slug', 'ID（半角英数字・URLに使用）', 'text'],
+    ['birthday', '誕生日（例：2002-05-25 / 12-01）', 'text'],
+    ['age', '年齢（数字。空欄なら誕生日から自動計算）', 'text'],
+    ['height', '身長（cm・数字）', 'text'],
+    ['blood', '血液型（例：O型）', 'text'],
+    ['birthplace', '出身地', 'text'],
+    ['hobby', '趣味・特技', 'text'],
+    ['message', 'メッセージ', 'textarea'],
+  ];
+
+  const nextStaffId = () => state.site.staff.reduce((m, s) => Math.max(m, s.id || 0), 0) + 1;
+  const findStaff = (id) => state.site.staff.find((s) => s.id === id);
+
+  function renderStaffList() {
+    const ul = $('#staff-list');
+    ul.innerHTML = state.site.staff.map((s) => `
+      <li class="snode ${state.staffSel === s.id ? 'is-active' : ''} ${s.visible !== false ? '' : 'is-hidden'}" data-id="${s.id}">
+        <img src="${esc(imgSrc(s.thumb || s.photos[0] || state.site.shop.default_photo))}" alt="" loading="lazy">
+        <span class="node__name">${esc(s.name)}</span>
+        ${s.visible === false ? '<span class="badge">非公開</span>' : ''}
+      </li>`).join('');
+    $$('.snode', ul).forEach((n) => n.addEventListener('click', () => {
+      state.staffSel = Number(n.dataset.id);
+      renderStaffList();
+      renderStaffEditor();
+    }));
+  }
+
+  $('#add-staff').addEventListener('click', () => {
+    const name = prompt('スタッフの名前');
+    if (!name) return;
+    const id = nextStaffId();
+    state.site.staff.push({
+      id, slug: 'staff' + id, name, name_en: '', position: '', thumb: '', photos: [],
+      birthday: '', age: '', height: '', blood: '', birthplace: '', hobby: '', message: '', instagram_qr: '', visible: true,
+    });
+    state.staffSel = id;
+    changed();
+    toast('追加しました。写真とプロフィールを入力してください。', false, 3000);
+  });
+
+  function renderStaffEditor() {
+    const ed = $('#staff-editor');
+    const s = state.staffSel != null && findStaff(state.staffSel);
+    if (!s) {
+      ed.innerHTML = `<div class="card"><h2>スタッフ一覧</h2>
+        <p class="help">左の一覧からスタッフを選ぶと編集できます。「↑」「↓」で一覧ページの並び順を変えられます。</p>
+        <p class="muted">登録数：${state.site.staff.length}人（公開中 ${state.site.staff.filter((x) => x.visible !== false).length}人）</p></div>`;
+      return;
+    }
+    const list = state.site.staff;
+    const idx = list.indexOf(s);
+    ed.innerHTML = `
+      <div class="card">
+        <h2>${esc(s.name)}
+          <span class="spacer"></span>
+          <a class="btn btn--sm" href="../staff/profile.html?id=${encodeURIComponent(s.slug)}" target="_blank" rel="noopener">詳細ページ ↗</a>
+          <button class="btn btn--sm" data-move="-1" ${idx === 0 ? 'disabled' : ''}>↑ 前へ</button>
+          <button class="btn btn--sm" data-move="1" ${idx === list.length - 1 ? 'disabled' : ''}>↓ 後へ</button>
+          <button class="btn btn--sm btn--danger" id="del-staff">削除</button>
+        </h2>
+        <form id="staff-form">
+          <div class="grid2">
+            ${STAFF_FIELDS.map(([k, label, type]) => type === 'textarea'
+              ? `<label style="grid-column:1/-1">${label}<textarea name="${k}">${esc(s[k])}</textarea></label>`
+              : `<label>${label}<input type="text" name="${k}" value="${esc(s[k])}"></label>`).join('')}
+          </div>
+          <div class="checks"><label><input type="checkbox" name="visible" ${s.visible !== false ? 'checked' : ''}>一覧に公開する</label></div>
+          <button class="btn btn--primary" type="submit">変更を反映</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>一覧用の写真</h2>
+        <div class="photo-row">
+          <div class="imgcard" style="width:160px">
+            <img src="${esc(imgSrc(s.thumb || state.site.shop.default_photo))}" alt="">
+            <div class="row-actions"><button class="btn btn--sm" data-thumb="set">${s.thumb ? '差替' : '設定'}</button>
+            ${s.thumb ? '<button class="btn btn--sm btn--danger" data-thumb="del">削除</button>' : ''}</div>
+          </div>
+          <p class="help">スタッフ一覧ページに表示される写真です（縦長 2:3 推奨）。未設定なら詳細写真の1枚目を使います。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>詳細ページの写真（スライド表示・${s.photos.length}枚）</h2>
+        <div class="drop" id="staff-drop">ここに写真をドラッグ＆ドロップ、またはクリックして選択（複数可）</div>
+        <div class="imgs">
+          ${s.photos.map((ph, i) => `
+            <div class="imgcard" data-i="${i}">
+              <img src="${esc(imgSrc(ph))}" alt="" loading="lazy">
+              <div class="row-actions">
+                <button class="btn btn--sm" data-ph="up" ${i === 0 ? 'disabled' : ''}>←</button>
+                <button class="btn btn--sm" data-ph="down" ${i === s.photos.length - 1 ? 'disabled' : ''}>→</button>
+                <button class="btn btn--sm" data-ph="replace">差替</button>
+                <button class="btn btn--sm btn--danger" data-ph="del">削除</button>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Instagram QRコード</h2>
+        <div class="photo-row">
+          ${s.instagram_qr ? `<img class="thumb" src="${esc(imgSrc(s.instagram_qr))}" alt="">` : '<p class="muted">未設定（詳細ページに表示されません）</p>'}
+          <div class="row-actions">
+            <button class="btn btn--sm" data-qr="set">${s.instagram_qr ? '差替' : '画像を設定'}</button>
+            ${s.instagram_qr ? '<button class="btn btn--sm btn--danger" data-qr="del">削除</button>' : ''}
+          </div>
+        </div>
+      </div>`;
+
+    // 入力欄を離れた時点で自動反映（「変更を反映」ボタンでも可）
+    const applyStaff = (f, rerender) => {
+      const slug = f.slug.value.trim();
+      if (!/^[A-Za-z0-9_-]+$/.test(slug)) { toast('IDは半角英数字・_・- で入力してください', true); return false; }
+      if (list.some((x) => x !== s && x.slug === slug)) { toast('そのIDは他のスタッフが使っています', true); return false; }
+      for (const [k] of STAFF_FIELDS) s[k] = f[k].value.trim();
+      s.slug = slug;
+      s.age = s.age.replace(/[^\d]/g, '');
+      s.height = s.height.replace(/[^\d.]/g, '');
+      s.visible = f.visible.checked;
+      if (rerender) changed(); else { markDirty(); renderStaffList(); }
+      return true;
+    };
+    $('#staff-form').addEventListener('change', (e) => applyStaff(e.currentTarget, false));
+    $('#staff-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (applyStaff(e.target, true)) toast('反映しました（「保存して公開」で公開されます）');
+    });
+    $$('[data-move]', ed).forEach((b) => b.addEventListener('click', () => { move(list, idx, Number(b.dataset.move)); changed(); }));
+    $('#del-staff').addEventListener('click', () => {
+      if (!confirm(`「${s.name}」を削除しますか？\n（一時的に隠すだけなら「一覧に公開する」のチェックを外してください）`)) return;
+      list.splice(idx, 1);
+      state.staffSel = null;
+      changed();
+    });
+    $$('[data-thumb]', ed).forEach((b) => b.addEventListener('click', run(async () => {
+      if (b.dataset.thumb === 'del') s.thumb = '';
+      else { const [file] = await pickFile(false); if (!file) return; s.thumb = await addImage(file); }
+      changed();
+    })));
+    $$('[data-qr]', ed).forEach((b) => b.addEventListener('click', run(async () => {
+      if (b.dataset.qr === 'del') s.instagram_qr = '';
+      else { const [file] = await pickFile(false); if (!file) return; s.instagram_qr = await addImage(file); }
+      changed();
+    })));
+    $$('[data-ph]', ed).forEach((b) => b.addEventListener('click', run(async () => {
+      const i = Number(b.closest('.imgcard').dataset.i);
+      const act = b.dataset.ph;
+      if (act === 'up') move(s.photos, i, -1);
+      else if (act === 'down') move(s.photos, i, 1);
+      else if (act === 'del') { if (!confirm('この写真を削除しますか？')) return; s.photos.splice(i, 1); }
+      else if (act === 'replace') { const [file] = await pickFile(false); if (!file) return; s.photos[i] = await addImage(file); }
+      changed();
+    })));
+    const drop = $('#staff-drop');
+    const addFiles = run(async (files) => {
+      files = Array.from(files).filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+      for (const f of files) s.photos.push(await addImage(f));
+      changed();
+      toast(`${files.length}枚追加しました（「保存して公開」で公開されます）`, false, 3000);
+    });
+    drop.addEventListener('click', async () => addFiles(await pickFile(true)));
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('is-over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('is-over'));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('is-over'); addFiles(e.dataTransfer.files); });
+  }
+
+  // =====================================================================
+  //  料金システム
+  // =====================================================================
+  function renderSystem() {
+    const sys = state.site.system;
+    const v = $('#view-system');
+    v.innerHTML = `
+      <div class="card">
+        <h2>料金システム<span class="spacer"></span><a class="btn btn--sm" href="../system/" target="_blank" rel="noopener">公開ページ ↗</a></h2>
+        <p class="help">左の見出し（例：営業時間）と右の内容を1行ずつ登録します。内容は改行がそのまま表示されます。</p>
+        <label>表の上に表示する文章（任意）<textarea name="intro" id="sys-intro">${esc(sys.intro)}</textarea></label>
+      </div>
+      ${sys.rows.map((r, i) => `
+      <div class="card sysrow" data-i="${i}">
+        <h2>${esc(r.label || '（見出しなし）')}<span class="spacer"></span>
+          <button class="btn btn--sm" data-act="up" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button class="btn btn--sm" data-act="down" ${i === sys.rows.length - 1 ? 'disabled' : ''}>↓</button>
+          <button class="btn btn--sm btn--danger" data-act="del">削除</button></h2>
+        <label>見出し<input type="text" data-f="label" value="${esc(r.label)}"></label>
+        <label>内容<textarea data-f="body" rows="${Math.min(24, Math.max(3, r.body.split('\n').length + 1))}">${esc(r.body)}</textarea></label>
+      </div>`).join('')}
+      <button class="btn" id="add-sysrow">＋ 行を追加</button>`;
+
+    $('#sys-intro').addEventListener('input', (e) => { sys.intro = e.target.value; markDirty(); });
+    $$('.sysrow', v).forEach((card) => {
+      const i = Number(card.dataset.i);
+      const r = sys.rows[i];
+      $$('[data-f]', card).forEach((inp) => inp.addEventListener('input', () => {
+        r[inp.dataset.f] = inp.value;
+        if (inp.dataset.f === 'label') $('h2', card).firstChild.textContent = inp.value || '（見出しなし）';
+        markDirty();
+      }));
+      $$('[data-act]', card).forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.act === 'del') { if (!confirm(`「${r.label}」の行を削除しますか？`)) return; sys.rows.splice(i, 1); }
+        else move(sys.rows, i, b.dataset.act === 'up' ? -1 : 1);
+        changed();
+      }));
+    });
+    $('#add-sysrow').addEventListener('click', () => {
+      sys.rows.push({ label: '新しい項目', body: '' });
+      changed();
+      const last = $$('.sysrow [data-f=label]', v).pop();
+      if (last) { last.focus(); last.select(); }
+    });
+  }
+
+  // =====================================================================
+  //  トップ設定（店名・ボタン名・ロゴ・背景）
+  // =====================================================================
+  function renderShop() {
+    const sh = state.site.shop;
+    const links = sh.links || (sh.links = {});
+    const v = $('#view-shop');
+    const imgField = (k, label, help) => `
+      <label>${label}<img class="thumb" src="${esc(imgSrc(sh[k]))}" alt="">
+        <button type="button" class="btn btn--sm" data-upload="${k}">画像を変更</button>
+        ${help ? `<span class="help" style="display:block;margin-top:4px">${help}</span>` : ''}</label>`;
+    v.innerHTML = `
+      <div class="card">
+        <h2>トップページ<span class="spacer"></span><a class="btn btn--sm" href="../" target="_blank" rel="noopener">公開ページ ↗</a></h2>
+        <form id="shop-form">
+          <label>店名（ブラウザのタブに表示）<input type="text" name="name" value="${esc(sh.name)}"></label>
+          <div class="grid2">
+            <label>ボタン1（料金システム）<input type="text" name="link_system" value="${esc(links.system ?? '料金システム')}"></label>
+            <label>ボタン2（スタッフ一覧）<input type="text" name="link_staff" value="${esc(links.staff ?? 'スタッフ一覧')}"></label>
+            <label>ボタン3（ドリンク・フードメニュー）<input type="text" name="link_menu" value="${esc(links.menu ?? 'ドリンク・フードメニュー')}"></label>
+          </div>
+          <p class="help">ボタン名を空欄にすると、そのボタンは表示されません。</p>
+          <button class="btn btn--primary" type="submit">変更を反映</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>画像</h2>
+        <div class="grid2">
+          ${imgField('header_logo', 'ヘッダーのロゴ（全ページ上部）')}
+          ${imgField('center_logo', 'トップページ中央のロゴ')}
+          ${imgField('bg_image', '背景画像（全ページ共通・ドリンクメニュー以外）')}
+          ${imgField('default_photo', '写真がないスタッフの代替画像')}
+        </div>
+      </div>`;
+    const applyShop = (f) => {
+      sh.name = f.name.value.trim();
+      links.system = f.link_system.value.trim();
+      links.staff = f.link_staff.value.trim();
+      links.menu = f.link_menu.value.trim();
+      markDirty();
+    };
+    $('#shop-form').addEventListener('change', (e) => applyShop(e.currentTarget));
+    $('#shop-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyShop(e.target);
+      toast('反映しました（「保存して公開」で公開されます）');
+    });
+    $$('[data-upload]', v).forEach((b) => b.addEventListener('click', run(async () => {
+      const [file] = await pickFile(false);
+      if (!file) return;
+      sh[b.dataset.upload] = await addImage(file);
+      changed();
+    })));
   }
 
   function renameStoreSlug(from, to) {

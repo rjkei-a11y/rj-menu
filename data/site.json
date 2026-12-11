@@ -1,0 +1,548 @@
+{
+ "version": 1,
+ "shop": {
+  "name": "R&J",
+  "header_logo": "assets/logo.png",
+  "center_logo": "assets/rj_logo.png",
+  "bg_image": "assets/rain_bg.jpg",
+  "default_photo": "assets/rg_def.jpg",
+  "links": {
+   "system": "料金システム",
+   "staff": "スタッフ一覧",
+   "menu": "ドリンク・フードメニュー"
+  }
+ },
+ "system": {
+  "intro": "",
+  "rows": [
+   {
+    "label": "営業時間",
+    "body": "19時～24時（L.O 23:20）"
+   },
+   {
+    "label": "初回料金",
+    "body": "90分／5,000円\nヘルプ指名／1,000円\n幹部ヘルプ指名／2,000円\n初回場内／2,000円\nソフトドリンク類\n【初回ドリンクメニュー】\n焼酎ハウスボトル、缶物2本サービス、ソフトドリンク飲み放題\n＜缶物＞\nビール(アサヒスーパードライ・淡麗)\nスラット(シャルドネ・ピーチ・アロエ・グレフル)\n氷結無糖(レモン・グレフル)\nJJ缶、角ハイボール\n\n＜ソフトドリンク＞\n麦茶・緑茶・ジャスミン茶・ウーロン茶・ひげ茶\nレモンティー・無糖アイスティー\nアップル・グレフル・オレンジ\n\n※写真指名2名\n※サービス料、消費税込"
+   },
+   {
+    "label": "通常料金",
+    "body": "【時間制の場合】\n19:00～／TC：2,000円 SET：3,000円\n【フリータイムの場合】\nTC：8,000円／SET：3,000円"
+   }
+  ]
+ },
+ "staff": [
+  {
+   "id": 1,
+   "slug": "rj_sosuke",
+   "name": "蒼介",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20260705_Sosuke_00.jpg",
+   "photos": [
+    "uploads/staff/20260705_Sosuke_01.jpg",
+    "uploads/staff/sosuke_01_0.jpg"
+   ],
+   "birthday": "2002-05-25",
+   "age": "22",
+   "height": "170",
+   "blood": "O型",
+   "birthplace": "東京都",
+   "hobby": "音楽",
+   "message": "飲みたがりです。",
+   "instagram_qr": "uploads/staff/rj_sosuke_qr.jpeg",
+   "visible": true
+  },
+  {
+   "id": 2,
+   "slug": "rj_ryo",
+   "name": "稜",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261111_Ryo_00.jpg",
+   "photos": [
+    "uploads/staff/20261111_Ryo_01.jpg",
+    "uploads/staff/RJ_ryo_01-2.jpg",
+    "uploads/staff/RJ_ryo_02-2.jpg"
+   ],
+   "birthday": "12-01",
+   "age": "",
+   "height": "180",
+   "blood": "O型",
+   "birthplace": "",
+   "hobby": "バレーボール",
+   "message": "",
+   "instagram_qr": "uploads/staff/rj_ryo_qr.jpeg",
+   "visible": true
+  },
+  {
+   "id": 3,
+   "slug": "rj_haru",
+   "name": "波瑠",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261117_Haru_00.jpg",
+   "photos": [
+    "uploads/staff/20261117_Haru_00.jpg",
+    "uploads/staff/20261116_Haru_01.jpg",
+    "uploads/staff/rj_haru_00_250706-1.jpg"
+   ],
+   "birthday": "",
+   "age": "",
+   "height": "",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 4,
+   "slug": "rj_haruya",
+   "name": "ハルヤ",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261209_Haruya_00.jpg",
+   "photos": [
+    "uploads/staff/20261209_Haruya_01.jpg",
+    "uploads/staff/20260718_Haruya_01.jpg",
+    "uploads/staff/haruya_01_0.jpg"
+   ],
+   "birthday": "1-26",
+   "age": "",
+   "height": "",
+   "blood": "",
+   "birthplace": "兵庫県",
+   "hobby": "競馬",
+   "message": "",
+   "instagram_qr": "uploads/staff/rj_haruya_qr.jpeg",
+   "visible": true
+  },
+  {
+   "id": 5,
+   "slug": "rj_hirokiigarashi",
+   "name": "五十嵐ひろき",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261115_Hiroki-Igarashi_00.jpg",
+   "photos": [
+    "uploads/staff/20261115_Hiroki-Igarashi_01.jpg",
+    "uploads/staff/RJ_igarashihiroki_03.jpg"
+   ],
+   "birthday": "1997-11-07",
+   "age": "28",
+   "height": "182",
+   "blood": "O型",
+   "birthplace": "大分県",
+   "hobby": "野球観戦",
+   "message": "お店で1番大きいです！",
+   "instagram_qr": "uploads/staff/rj_hirokiigarashi_qr.jpg",
+   "visible": true
+  },
+  {
+   "id": 6,
+   "slug": "tsubasa",
+   "name": "翼",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20260716_tsubasa_00.jpg",
+   "photos": [
+    "uploads/staff/20260716_tsubasa_00.jpg",
+    "uploads/staff/tsubasa_00-2.jpg",
+    "uploads/staff/tsubasa_01-1.jpg"
+   ],
+   "birthday": "",
+   "age": "",
+   "height": "",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 7,
+   "slug": "sclass_jesse",
+   "name": "JESSE",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20260822_JESSE_00.jpg",
+   "photos": [
+    "uploads/staff/20260822_JESSE_01.jpg",
+    "uploads/staff/s-class_JESSE_01-1.jpg",
+    "uploads/staff/s-class_JESSE_02-1.jpg"
+   ],
+   "birthday": "1994-11-05",
+   "age": "31",
+   "height": "171",
+   "blood": "A型",
+   "birthplace": "沖縄県",
+   "hobby": "テキーラ",
+   "message": "",
+   "instagram_qr": "uploads/staff/sclass_jesse_qr.jpg",
+   "visible": true
+  },
+  {
+   "id": 8,
+   "slug": "naru",
+   "name": "絶対 成",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261202_Naru-Zettai_00.jpg",
+   "photos": [
+    "uploads/staff/20261202_Naru-Zettai_01.jpg",
+    "uploads/staff/Naru_01_251206-1.jpg",
+    "uploads/staff/Naru_02_251206-1.jpg"
+   ],
+   "birthday": "2005-9-30",
+   "age": "",
+   "height": "174",
+   "blood": "B型",
+   "birthplace": "富山県",
+   "hobby": "サウナ めちゃめちゃ食べる",
+   "message": "",
+   "instagram_qr": "uploads/staff/naru_qr.jpeg",
+   "visible": true
+  },
+  {
+   "id": 9,
+   "slug": "ariel_toa",
+   "name": "永愛",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261205_Toa_00.jpg",
+   "photos": [
+    "uploads/staff/20261201_Toa_01.jpg",
+    "uploads/staff/20261201_Toa_02.jpg",
+    "uploads/staff/20261205_Toa_01.jpg"
+   ],
+   "birthday": "2006-1-28",
+   "age": "20",
+   "height": "175",
+   "blood": "AB",
+   "birthplace": "愛知県",
+   "hobby": "笑顔",
+   "message": "楽しい初回の時間にしよー！",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 10,
+   "slug": "asuka-kyouka",
+   "name": "今日華 明日華",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261020_Asuka-Kyouka_00.jpg",
+   "photos": [
+    "uploads/staff/20261020_Asuka-Kyouka_01.jpg",
+    "uploads/staff/RJ_asuka_02.jpg",
+    "uploads/staff/RJ_asuka_03.jpg"
+   ],
+   "birthday": "03-01",
+   "age": "",
+   "height": "171",
+   "blood": "A型",
+   "birthplace": "長野県",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "uploads/staff/asuka-kyouka_qr.jpeg",
+   "visible": true
+  },
+  {
+   "id": 11,
+   "slug": "rj_fuma",
+   "name": "風磨",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20260704_Haruto_00.jpg",
+   "photos": [
+    "uploads/staff/rj_fuma_00.jpg",
+    "uploads/staff/fuma_01.jpg",
+    "uploads/staff/fuma_02.jpg"
+   ],
+   "birthday": "2001-02-22",
+   "age": "24",
+   "height": "178",
+   "blood": "A型",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 12,
+   "slug": "rj_yukari",
+   "name": "縁",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/RJ_yukari_00-3.jpg",
+   "photos": [
+    "uploads/staff/RJ_yukari_00-3.jpg",
+    "uploads/staff/RJ_yukari_02.jpg",
+    "uploads/staff/RJ_yukari_01.jpg"
+   ],
+   "birthday": "02-02",
+   "age": "",
+   "height": "170",
+   "blood": "A型",
+   "birthplace": "東京都",
+   "hobby": "ギター",
+   "message": "みどりじゃないよ、ゆかりだよ",
+   "instagram_qr": "uploads/staff/rj_yukari_qr.jpeg",
+   "visible": true
+  },
+  {
+   "id": 13,
+   "slug": "shomaru",
+   "name": "翔丸",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261202_Shomaru_00.jpg",
+   "photos": [
+    "uploads/staff/20261202_Shomaru_01.jpg",
+    "uploads/staff/20261202_Shomaru_02.jpg",
+    "uploads/staff/20261202_Shomaru_03.jpg"
+   ],
+   "birthday": "3-23",
+   "age": "",
+   "height": "182",
+   "blood": "O型",
+   "birthplace": "山口県",
+   "hobby": "",
+   "message": "INTJ建築家、敏腕マネージャー",
+   "instagram_qr": "uploads/staff/shomaru_qr.jpg",
+   "visible": true
+  },
+  {
+   "id": 14,
+   "slug": "kaito-namikaze",
+   "name": "波風海斗",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261208_Kaito-Namikaze_00.jpg",
+   "photos": [
+    "uploads/staff/20261208_Kaito-Namikaze_01.jpg",
+    "uploads/staff/20261119_Kaito-Namikaze_01.jpg"
+   ],
+   "birthday": "1998-7-9",
+   "age": "28",
+   "height": "173",
+   "blood": "",
+   "birthplace": "東京",
+   "hobby": "",
+   "message": "楽しい時間にしましょ！",
+   "instagram_qr": "uploads/staff/kaito-namikaze_qr.jpg",
+   "visible": true
+  },
+  {
+   "id": 15,
+   "slug": "rj_amaneouka",
+   "name": "桜華 天音",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261006_Amane-Ouka_00.jpg",
+   "photos": [
+    "uploads/staff/20260718_Amane-Ouka_00.jpg",
+    "uploads/staff/RJ_amane_01-2.jpg",
+    "uploads/staff/RJ_amane_01-1.jpg"
+   ],
+   "birthday": "05-12",
+   "age": "",
+   "height": "173",
+   "blood": "B型",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 16,
+   "slug": "sclass_karuma",
+   "name": "カルマ",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/karuma_00_0.jpg",
+   "photos": [
+    "uploads/staff/karuma_01_0.jpg"
+   ],
+   "birthday": "1999-03-11",
+   "age": "",
+   "height": "173",
+   "blood": "A型",
+   "birthplace": "東京",
+   "hobby": "ピアノ、水泳、スポーツ全般",
+   "message": "",
+   "instagram_qr": "uploads/staff/sclass_karuma_qr.jpeg",
+   "visible": true
+  },
+  {
+   "id": 17,
+   "slug": "kira",
+   "name": "綺羅",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261004_Kira_00.jpg",
+   "photos": [
+    "uploads/staff/20261004_Kira_01.jpg",
+    "uploads/staff/20260812_Kira_01.jpg"
+   ],
+   "birthday": "2001-1-26",
+   "age": "25",
+   "height": "178",
+   "blood": "A",
+   "birthplace": "埼玉県",
+   "hobby": "野球観戦",
+   "message": "",
+   "instagram_qr": "uploads/staff/kira_qr.jpg",
+   "visible": true
+  },
+  {
+   "id": 18,
+   "slug": "tsukasa",
+   "name": "つかさ",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/tsukasa_00_0.jpg",
+   "photos": [
+    "uploads/staff/tsukasa_01_0.jpg"
+   ],
+   "birthday": "",
+   "age": "",
+   "height": "",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 19,
+   "slug": "rion",
+   "name": "りおん",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261111_Rion_00.jpg",
+   "photos": [
+    "uploads/staff/20261111_Rion_00.jpg",
+    "uploads/staff/20261006_Rion_01.jpg"
+   ],
+   "birthday": "",
+   "age": "",
+   "height": "",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 20,
+   "slug": "rj_neru",
+   "name": "ねる",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261209_Neru_00.jpg",
+   "photos": [
+    "uploads/staff/20260601_neru_01.jpg",
+    "uploads/staff/neru_00.jpg"
+   ],
+   "birthday": "2002-04-10",
+   "age": "24",
+   "height": "165",
+   "blood": "B型",
+   "birthplace": "沖縄県",
+   "hobby": "バスケ",
+   "message": "めんそ〜れ",
+   "instagram_qr": "uploads/staff/rj_neru_qr.jpg",
+   "visible": true
+  },
+  {
+   "id": 21,
+   "slug": "rj_shun",
+   "name": "旬",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/shun_00.jpg",
+   "photos": [
+    "uploads/staff/shun_00.jpg",
+    "uploads/staff/shun_01_0-3.jpg",
+    "uploads/staff/shun_02_0-1.jpg"
+   ],
+   "birthday": "",
+   "age": "",
+   "height": "177",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "サッカー・撮影",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 22,
+   "slug": "jinu",
+   "name": "ジヌ",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/Kira_00-1.jpg",
+   "photos": [
+    "uploads/staff/Kira_01-1.jpg"
+   ],
+   "birthday": "2001-5-18",
+   "age": "",
+   "height": "170",
+   "blood": "A型",
+   "birthplace": "岐阜",
+   "hobby": "美容、本",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 23,
+   "slug": "sclass_miyabi",
+   "name": "青春 雅",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20260912_Miyabi-Aoharu_00.jpg",
+   "photos": [
+    "uploads/staff/20260912_Miyabi-Aoharu_01.jpg",
+    "uploads/staff/MiyabiAoharu_01.jpg",
+    "uploads/staff/miyabi_01_0.jpg"
+   ],
+   "birthday": "1997-11-17",
+   "age": "28",
+   "height": "175",
+   "blood": "O型",
+   "birthplace": "大都会",
+   "hobby": "フランス料理",
+   "message": "アオハルって読みます🌸",
+   "instagram_qr": "",
+   "visible": true
+  },
+  {
+   "id": 24,
+   "slug": "omi",
+   "name": "臣",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20261203_Omi_00.jpg",
+   "photos": [
+    "uploads/staff/20261203_Omi_01.jpg"
+   ],
+   "birthday": "",
+   "age": "",
+   "height": "",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true
+  }
+ ]
+}

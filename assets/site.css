@@ -1,0 +1,99 @@
+@charset "UTF-8";
+/* トップ・料金システム・スタッフ一覧・スタッフ詳細 共通スタイル */
+
+html { font-size: 62.5%; background-color: #fff; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Noto Sans JP', YuGothic, '游ゴシック', Meiryo, 'Hiragino Kaku Gothic Pro', sans-serif;
+  font-size: 1.4rem;
+  font-feature-settings: 'palt' 1;
+  line-height: 2.2;
+  letter-spacing: 0.08em;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+  background: url('rain_bg.jpg') no-repeat center center / cover;
+}
+body * { box-sizing: border-box; }
+h1, h2, h3, h4, p, ul, li, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { width: 100%; height: auto; border: 0; vertical-align: bottom; }
+a, a:link, a:visited, a:hover { color: #a39057; text-decoration: none; transition: all .3s ease-in-out; }
+.en { font-family: 'Staatliches', cursive; }
+.bold { font-weight: 700; }
+.wrap { overflow: hidden; }
+main { min-height: 100vh; padding-bottom: 10rem; }
+.is-loading { text-align: center; color: #888; padding: 40px 0; }
+
+/* header */
+header { padding: 30px; }
+header .logo { margin: auto; text-align: center; color: #fff; font-size: 30px; line-height: 1; font-weight: normal; }
+header .logo a { color: #a39057; }
+header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10px; vertical-align: baseline; }
+
+/* top */
+.contentInr { max-width: 1000px; margin: 0 auto; }
+.centerLogo { width: 180px; margin: 0 auto 30px; font-size: 2.8rem; }
+.centerLogo img { vertical-align: baseline; }
+.linkWrap { max-width: 500px; margin: auto; }
+.linkWrap li { margin: 20px auto; }
+.linkWrap li a {
+  display: block; padding: 20px 10px; font-size: 20px; text-align: center; color: #fff;
+  background-color: #a39057; border: 1px solid #fff; border-radius: 10px; line-height: 2.2;
+}
+.linkWrap li a:hover { background-color: #555; color: #fff; }
+
+/* staff list */
+.staffList { display: flex; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; align-content: flex-start; }
+.staffList-item { width: 25%; padding: 0 5px; margin-bottom: 50px; }
+.staffList-item > a { display: block; width: fit-content; max-width: 200px; margin: 0 auto; }
+.staffList-item .rankingThum img { aspect-ratio: 466 / 700; object-fit: cover; vertical-align: baseline; }
+.staffList-item__body { display: flex; justify-content: center; flex-wrap: wrap; column-gap: 4px; }
+.staffList-item .name { font-size: 18px; font-weight: 600; line-height: 1.5; color: #111; text-align: center; }
+.staffList-item .name span { margin-left: 6px; font-size: 13px; font-weight: 500; }
+
+/* staff detail */
+.commonInr { display: flex; flex-wrap: wrap; max-width: 800px; margin: auto; }
+.staffPhotoListWrap { width: 60%; padding: 10px; }
+.profileWrap { width: 40%; padding: 10px; color: #222; }
+.profileWrap .position { font-size: 14px; }
+.profileWrap .ttl { font-size: 2.1rem; border-bottom: 1px solid #222; margin-bottom: 30px; }
+.profileWrap .ttl .en { margin-left: 10px; font-weight: normal; }
+.profileWrap .inrTtl { font-size: 1.64rem; font-weight: normal; }
+.profileWrap .profileList { font-size: 16px; }
+.profileWrap .profileList li { word-break: break-all; }
+.profileWrap .instagramImg img { display: block; margin-top: 4px; }
+
+/* slider */
+.slider { position: relative; overflow: hidden; touch-action: pan-y; }
+.slider__track { display: flex; transition: transform .5s ease; }
+.slider__track > .photo { flex: 0 0 100%; }
+.slider__track img { aspect-ratio: 466 / 700; object-fit: cover; }
+.slider__dots { display: flex; justify-content: center; gap: 14px; margin-top: 6px; line-height: 1; }
+.slider__dots button {
+  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
+  background: #000; opacity: .25; cursor: pointer;
+}
+.slider__dots button.is-active { opacity: .75; }
+
+/* system */
+.system { max-width: 1000px; margin: auto; }
+.system-text { text-align: center; margin: 22px 0 32px; color: #222; white-space: pre-line; }
+.systemList { display: block; width: 98%; margin: auto; padding: 30px 10px; background-color: #a39057; border-collapse: collapse; }
+.systemList tbody { display: block; width: 100%; }
+.systemList tr { display: block; margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid #fff; }
+.systemList tr:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.systemList th { width: 100px; min-width: 100px; font-weight: 600; vertical-align: top; text-align: center; padding: 0; }
+.systemList td { white-space: pre-line; padding: 0; }
+
+/* back button */
+.nomalBtn { width: 300px; margin: 30px auto; text-align: center; }
+.nomalBtn a { display: block; padding: 30px; font-size: 30px; line-height: 1; color: #fff; background-color: #a39057; }
+.nomalBtn a:hover { color: #fff; opacity: .85; }
+
+@media only screen and (max-width: 768px) {
+  .staffList-item { width: 50%; }
+  .staffPhotoListWrap, .profileWrap { width: 100%; }
+  header .logo img { max-width: 160px; }
+}

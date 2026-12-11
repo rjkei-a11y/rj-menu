@@ -11,9 +11,11 @@
   const yen = (n) => '¥' + Number(n).toLocaleString('ja-JP');
 
   const store = new URLSearchParams(location.search).get('store') || '';
+  const ROOT = '../'; // サイトのルート（menu/ から見た相対パス）
+  const url = (p) => (!p || /^(https?:|data:|blob:|\/)/.test(p) ? p : ROOT + p);
 
   // data/menu.json を読み込み、店舗ごとの表示設定を反映する（?t= はキャッシュ回避）
-  fetch('data/menu.json?t=' + Date.now(), { cache: 'no-store' })
+  fetch(ROOT + 'data/menu.json?t=' + Date.now(), { cache: 'no-store' })
     .then((r) => r.json())
     .then((all) => render(forStore(all, store)))
     .catch(() => { $('#js-menu-list').innerHTML = '<p class="menu__loading">メニューを読み込めませんでした。</p>'; });
@@ -39,8 +41,8 @@
     const rate = Number(st.tax_rate) || 1;
     const taxed = (n) => Math.round(n * rate);
     if (st.subtitle) $('#js-subtitle').textContent = st.subtitle;
-    if (st.title_image) $('#js-title-image').src = st.title_image;
-    if (st.bg_image) $('#js-bg').src = st.bg_image;
+    if (st.title_image) $('#js-title-image').src = url(st.title_image);
+    if (st.bg_image) $('#js-bg').src = url(st.bg_image);
     if (st.name) document.title = 'メニュー – ' + st.name;
 
     const parentWrap = $('#js-parent-tabs');
@@ -81,7 +83,7 @@
       if (!it.image) return;
       const item = el('div', 'menu__list--item');
       const img = el('img');
-      img.src = it.image;
+      img.src = url(it.image);
       img.alt = it.name || '';
       img.loading = 'lazy';
       img.decoding = 'async';
