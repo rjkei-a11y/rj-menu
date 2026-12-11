@@ -568,6 +568,20 @@
     ['message', 'メッセージ', 'textarea'],
   ];
 
+  // 卓管理アプリのスタッフ名一覧（名前の候補表示用）
+  let tableNames = null;
+  async function loadTableNames() {
+    if (tableNames) return tableNames;
+    const db = (state.site.shop.table_link || {}).db_url;
+    if (!db) return [];
+    try {
+      const r = await fetch(db.replace(/\/+$/, '') + '/staff.json', { cache: 'no-store' });
+      const j = await r.json();
+      tableNames = (Array.isArray(j) ? j : Object.values(j || {})).filter((x) => typeof x === 'string' && x);
+    } catch (e) { tableNames = []; }
+    return tableNames;
+  }
+
   const nextStaffId = () => state.site.staff.reduce((m, s) => Math.max(m, s.id || 0), 0) + 1;
   const findStaff = (id) => state.site.staff.find((s) => s.id === id);
 
@@ -592,7 +606,7 @@
     const id = nextStaffId();
     state.site.staff.push({
       id, slug: 'staff' + id, name, name_en: '', position: '', thumb: '', photos: [],
-      birthday: '', age: '', height: '', blood: '', birthplace: '', hobby: '', message: '', instagram_qr: '', visible: true,
+      birthday: '', age: '', height: '', blood: '', birthplace: '', hobby: '', message: '', instagram_qr: '', visible: true, table_name: name,
     });
     state.staffSel = id;
     changed();
@@ -625,6 +639,9 @@
               ? `<label style="grid-column:1/-1">${label}<textarea name="${k}">${esc(s[k])}</textarea></label>`
               : `<label>${label}<input type="text" name="${k}" value="${esc(s[k])}"></label>`).join('')}
           </div>
+          <label>卓管理アプリでの名前（休み・出勤時間の連動用）<input type="text" name="table_name" list="table-names" value="${esc(s.table_name)}" placeholder="例：${esc(s.name)}"></label>
+          <datalist id="table-names"></datalist>
+          <p class="help" id="table-name-help">卓管理アプリのスタッフ名と同じ表記にしてください。空欄なら連動しません。</p>
           <div class="checks"><label><input type="checkbox" name="visible" ${s.visible !== false ? 'checked' : ''}>一覧に公開する</label></div>
           <button class="btn btn--primary" type="submit">変更を反映</button>
         </form>
@@ -676,6 +693,7 @@
       if (!/^[A-Za-z0-9_-]+$/.test(slug)) { toast('IDは半角英数字・_・- で入力してください', true); return false; }
       if (list.some((x) => x !== s && x.slug === slug)) { toast('そのIDは他のスタッフが使っています', true); return false; }
       for (const [k] of STAFF_FIELDS) s[k] = f[k].value.trim();
+      s.table_name = f.table_name.value.trim();
       s.slug = slug;
       s.age = s.age.replace(/[^\d]/g, '');
       s.height = s.height.replace(/[^\d.]/g, '');
@@ -683,6 +701,22 @@
       if (rerender) changed(); else { markDirty(); renderStaffList(); }
       return true;
     };
+    loadTableNames().then((names) => {
+      const dl = $('#table-names');
+      if (!dl) return;
+      dl.innerHTML = names.map((n) => `<option value="${esc(n)}">`).join('');
+      const input = $('#staff-form input[name=table_name]');
+      const check = () => {
+        const help = $('#table-name-help');
+        if (!help || !input) return;
+        const tn = input.value.trim();
+        help.textContent = tn && names.length && !names.includes(tn)
+          ? `⚠️「${tn}」は卓管理アプリに見つかりません。表記を確認してください。`
+          : '卓管理アプリのスタッフ名と同じ表記にしてください。空欄なら連動しません。';
+      };
+      if (input) input.addEventListener('input', check);
+      check();
+    });
     $('#staff-form').addEventListener('change', (e) => applyStaff(e.currentTarget, false));
     $('#staff-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -780,6 +814,7 @@
   function renderShop() {
     const sh = state.site.shop;
     const links = sh.links || (sh.links = {});
+    const tl = sh.table_link || (sh.table_link = { enabled: false, db_url: '', show_shift: true, day_start_hour: 6 });
     const v = $('#view-shop');
     const imgField = (k, label, help) => `
       <label>${label}<img class="thumb" src="${esc(imgSrc(sh[k]))}" alt="">
@@ -800,6 +835,20 @@
         </form>
       </div>
       <div class="card">
+        <h2>卓管理アプリとの連動</h2>
+        <form id="link-form">
+          <div class="checks">
+            <label><input type="checkbox" name="enabled" ${tl.enabled ? 'checked' : ''}>スタッフ一覧に「本日お休み」を表示する（休みのスタッフはグレー表示）</label>
+            <label><input type="checkbox" name="show_shift" ${tl.show_shift !== false ? 'checked' : ''}>出勤するスタッフの出勤時間を表示する</label>
+          </div>
+          <div class="grid2">
+            <label>日付の切り替え時刻（この時刻より前の休み報告は前日分として無視）<input type="number" name="day_start_hour" min="0" max="23" value="${esc(tl.day_start_hour ?? 6)}"></label>
+            <label>卓管理アプリのデータベースURL<input type="text" name="db_url" value="${esc(tl.db_url || '')}"></label>
+          </div>
+          <p class="help">休み・半休は卓管理アプリの予定報告から、出勤時間は「出勤時間管理シート」の時間から自動で反映されます（1分ごとに更新）。<br>各スタッフの「卓管理アプリでの名前」はスタッフ一覧の編集画面で設定します。</p>
+        </form>
+      </div>
+      <div class="card">
         <h2>画像</h2>
         <div class="grid2">
           ${imgField('header_logo', 'ヘッダーのロゴ（全ページ上部）')}
@@ -816,6 +865,18 @@
       markDirty();
     };
     $('#shop-form').addEventListener('change', (e) => applyShop(e.currentTarget));
+    $('#link-form').addEventListener('submit', (e) => e.preventDefault());
+    $('#link-form').addEventListener('change', (e) => {
+      const f = e.currentTarget;
+      tl.enabled = f.enabled.checked;
+      tl.show_shift = f.show_shift.checked;
+      const h = parseInt(f.day_start_hour.value, 10);
+      tl.day_start_hour = Number.isFinite(h) ? Math.min(23, Math.max(0, h)) : 6;
+      const url = f.db_url.value.trim().replace(/\/+$/, '');
+      if (url !== tl.db_url) tableNames = null;
+      tl.db_url = url;
+      markDirty();
+    });
     $('#shop-form').addEventListener('submit', (e) => {
       e.preventDefault();
       applyShop(e.target);

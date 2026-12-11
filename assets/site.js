@@ -20,6 +20,7 @@
     .then((site) => {
       renderHeader(site.shop);
       ({ top: renderTop, system: renderSystem, staff: renderStaff, profile: renderProfile })[PAGE](site);
+      if (PAGE === 'staff' || PAGE === 'profile') startAttendance(site);
     })
     .catch((e) => { console.error(e); main.innerHTML = '<p class="is-loading">読み込めませんでした。</p>'; });
 
@@ -71,12 +72,74 @@
     main.replaceChildren(frag);
   }
 
+  // ---------- 卓管理アプリ連動（本日の休み・出勤時間） ----------
+  // 卓管理アプリのFirebaseから「本日の報告状況」と「出勤時間」を読み、スタッフ一覧・詳細に反映する。
+  // 1分ごとに読み直すので、タブレットを開きっぱなしでも最新の状態になる。
+  function startAttendance(site) {
+    const cfg = site.shop.table_link || {};
+    if (!cfg.enabled || !cfg.db_url) return;
+    const base = cfg.db_url.replace(/\/+$/, '');
+    const load = async () => {
+      try {
+        const get = (path) => fetch(`${base}/${path}.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+        const [names, dayStatus, shiftStart] = await Promise.all([get('staff'), get('staffDayStatus'), get('staffShiftStart')]);
+        applyAttendance(site, cfg, {
+          names: Array.isArray(names) ? names : [],
+          dayStatus: dayStatus || {},
+          shiftStart: shiftStart || {},
+        });
+      } catch (e) {
+        console.warn('卓管理アプリの出勤情報を読み込めませんでした', e);
+      }
+    };
+    load();
+    setInterval(load, 60 * 1000);
+  }
+
+  // 営業日の開始時刻（既定は朝6時）。それより前に記録された報告は「前の日」のものとして無視する
+  // （端末の時刻設定に関係なく、日本時間で計算する。日本は夏時間が無いので +9時間固定）
+  function businessDayStart(hour) {
+    const JST = 9 * 60 * 60 * 1000;
+    const DAY = 24 * 60 * 60 * 1000;
+    const nowJst = Date.now() + JST;
+    let start = Math.floor(nowJst / DAY) * DAY + hour * 60 * 60 * 1000; // 日本時間の今日 hour 時
+    if (start > nowJst) start -= DAY;
+    return start - JST;
+  }
+
+  // スタッフ1人分の本日の状態：{ off: true } / { time: '20:30', note: '半休' } / null（不明）
+  function attendanceOf(s, cfg, data) {
+    const name = s.table_name;
+    if (!name || !data.names.includes(name)) return null;
+    const since = businessDayStart(Number(cfg.day_start_hour ?? 6));
+    const entry = data.dayStatus[name];
+    const status = entry && (entry.timestamp || 0) >= since ? entry.status : null;
+    if (status === 'off' || status === 'paid_off') return { off: true };
+    if (status === 'half_off') return { time: '22:30', note: '半休' };
+    return { time: cfg.show_shift === false ? '' : data.shiftStart[name] || '' };
+  }
+
+  function applyAttendance(site, cfg, data) {
+    site.staff.forEach((s) => {
+      const a = attendanceOf(s, cfg, data);
+      document.querySelectorAll(`[data-staff="${CSS.escape(s.slug)}"]`).forEach((node) => {
+        node.classList.toggle('is-off', !!(a && a.off));
+        const badge = node.querySelector('.js-attendance');
+        if (!badge) return;
+        badge.className = 'attendance js-attendance' + (a && a.off ? ' is-off' : '');
+        badge.textContent = !a ? '' : a.off ? '本日お休み' : a.time ? `${a.time}〜 出勤${a.note ? '（' + a.note + '）' : ''}` : '';
+        badge.hidden = !badge.textContent;
+      });
+    });
+  }
+
   // ---------- スタッフ一覧 ----------
   function renderStaff(site) {
     const inr = el('div', 'contentInr');
     const ul = el('ul', 'staffList');
     site.staff.filter((s) => s.visible !== false).forEach((s) => {
       const li = el('li', 'staffList-item');
+      li.dataset.staff = s.slug;
       const a = el('a');
       a.href = 'profile.html?id=' + encodeURIComponent(s.slug);
       const th = el('div', 'rankingThum');
@@ -85,10 +148,13 @@
       img.alt = s.name;
       img.loading = 'lazy';
       th.appendChild(img);
+      th.appendChild(el('span', 'offLabel', '本日お休み'));
       const b = el('div', 'staffList-item__body');
       const h = el('h4', 'name', s.name);
       if (s.position) h.appendChild(el('span', null, s.position));
-      b.appendChild(h);
+      const badge = el('p', 'attendance js-attendance');
+      badge.hidden = true;
+      b.append(h, badge);
       a.append(th, b);
       li.appendChild(a);
       ul.appendChild(li);
@@ -114,10 +180,14 @@
 
     // プロフィール
     const pw = el('div', 'profileWrap');
+    art.dataset.staff = s.slug;
     pw.appendChild(el('p', 'position bold', s.position || ''));
     const ttl = el('h2', 'ttl bold', s.name + ' ');
     ttl.appendChild(el('span', 'en', s.name_en || ''));
     pw.appendChild(ttl);
+    const badge = el('p', 'attendance js-attendance');
+    badge.hidden = true;
+    pw.appendChild(badge);
     const box = el('div', 'profileBox');
     box.appendChild(el('h3', 'inrTtl en bold', 'PROFILE'));
     const list = el('ul', 'profileList');

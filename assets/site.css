@@ -97,3 +97,17 @@ header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10
   .staffPhotoListWrap, .profileWrap { width: 100%; }
   header .logo img { max-width: 160px; }
 }
+
+/* 卓管理アプリ連動：本日の休み・出勤時間 */
+.attendance { width: 100%; margin-top: 2px; font-size: 13px; font-weight: 700; line-height: 1.4; color: #a39057; text-align: center; letter-spacing: .04em; }
+.attendance.is-off { color: #888; }
+.profileWrap .attendance { text-align: left; font-size: 15px; margin: -18px 0 18px; }
+.rankingThum { position: relative; }
+.offLabel {
+  display: none; position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 0;
+  background: rgba(0, 0, 0, .55); color: #fff; font-size: 14px; font-weight: 700; text-align: center; line-height: 1.4; letter-spacing: .1em;
+}
+.staffList-item.is-off .offLabel { display: block; }
+.staffList-item.is-off .rankingThum img { filter: grayscale(100%); opacity: .5; }
+.staffList-item.is-off .name { color: #999; }
+article.is-off .slider img { filter: grayscale(100%); opacity: .6; }

@@ -10,6 +10,12 @@
    "system": "料金システム",
    "staff": "スタッフ一覧",
    "menu": "ドリンク・フードメニュー"
+  },
+  "table_link": {
+   "enabled": true,
+   "db_url": "https://rjtable-cdd5c-default-rtdb.asia-southeast1.firebasedatabase.app",
+   "show_shift": true,
+   "day_start_hour": 6
   }
  },
  "system": {
@@ -49,7 +55,8 @@
    "hobby": "音楽",
    "message": "飲みたがりです。",
    "instagram_qr": "uploads/staff/rj_sosuke_qr.jpeg",
-   "visible": true
+   "visible": true,
+   "table_name": "蒼介"
   },
   {
    "id": 2,
@@ -71,7 +78,8 @@
    "hobby": "バレーボール",
    "message": "",
    "instagram_qr": "uploads/staff/rj_ryo_qr.jpeg",
-   "visible": true
+   "visible": true,
+   "table_name": "稜"
   },
   {
    "id": 3,
@@ -93,7 +101,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "波瑠"
   },
   {
    "id": 4,
@@ -115,7 +124,8 @@
    "hobby": "競馬",
    "message": "",
    "instagram_qr": "uploads/staff/rj_haruya_qr.jpeg",
-   "visible": true
+   "visible": true,
+   "table_name": "ハルヤ"
   },
   {
    "id": 5,
@@ -136,7 +146,8 @@
    "hobby": "野球観戦",
    "message": "お店で1番大きいです！",
    "instagram_qr": "uploads/staff/rj_hirokiigarashi_qr.jpg",
-   "visible": true
+   "visible": true,
+   "table_name": "ひろき"
   },
   {
    "id": 6,
@@ -158,7 +169,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "翼"
   },
   {
    "id": 7,
@@ -180,7 +192,8 @@
    "hobby": "テキーラ",
    "message": "",
    "instagram_qr": "uploads/staff/sclass_jesse_qr.jpg",
-   "visible": true
+   "visible": true,
+   "table_name": "JESSE"
   },
   {
    "id": 8,
@@ -202,7 +215,8 @@
    "hobby": "サウナ めちゃめちゃ食べる",
    "message": "",
    "instagram_qr": "uploads/staff/naru_qr.jpeg",
-   "visible": true
+   "visible": true,
+   "table_name": "成"
   },
   {
    "id": 9,
@@ -224,7 +238,8 @@
    "hobby": "笑顔",
    "message": "楽しい初回の時間にしよー！",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "永愛"
   },
   {
    "id": 10,
@@ -246,7 +261,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "uploads/staff/asuka-kyouka_qr.jpeg",
-   "visible": true
+   "visible": true,
+   "table_name": "明日華"
   },
   {
    "id": 11,
@@ -268,7 +284,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "風磨"
   },
   {
    "id": 12,
@@ -290,7 +307,8 @@
    "hobby": "ギター",
    "message": "みどりじゃないよ、ゆかりだよ",
    "instagram_qr": "uploads/staff/rj_yukari_qr.jpeg",
-   "visible": true
+   "visible": true,
+   "table_name": "縁"
   },
   {
    "id": 13,
@@ -312,7 +330,8 @@
    "hobby": "",
    "message": "INTJ建築家、敏腕マネージャー",
    "instagram_qr": "uploads/staff/shomaru_qr.jpg",
-   "visible": true
+   "visible": true,
+   "table_name": "翔丸"
   },
   {
    "id": 14,
@@ -333,7 +352,8 @@
    "hobby": "",
    "message": "楽しい時間にしましょ！",
    "instagram_qr": "uploads/staff/kaito-namikaze_qr.jpg",
-   "visible": true
+   "visible": true,
+   "table_name": "海斗"
   },
   {
    "id": 15,
@@ -355,7 +375,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "天音"
   },
   {
    "id": 16,
@@ -375,7 +396,8 @@
    "hobby": "ピアノ、水泳、スポーツ全般",
    "message": "",
    "instagram_qr": "uploads/staff/sclass_karuma_qr.jpeg",
-   "visible": true
+   "visible": true,
+   "table_name": "カルマ"
   },
   {
    "id": 17,
@@ -396,7 +418,8 @@
    "hobby": "野球観戦",
    "message": "",
    "instagram_qr": "uploads/staff/kira_qr.jpg",
-   "visible": true
+   "visible": true,
+   "table_name": "綺羅"
   },
   {
    "id": 18,
@@ -416,7 +439,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "つかさ"
   },
   {
    "id": 19,
@@ -437,7 +461,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "りおん"
   },
   {
    "id": 20,
@@ -458,7 +483,8 @@
    "hobby": "バスケ",
    "message": "めんそ〜れ",
    "instagram_qr": "uploads/staff/rj_neru_qr.jpg",
-   "visible": true
+   "visible": true,
+   "table_name": "ねる"
   },
   {
    "id": 21,
@@ -480,7 +506,8 @@
    "hobby": "サッカー・撮影",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "旬"
   },
   {
    "id": 22,
@@ -500,7 +527,8 @@
    "hobby": "美容、本",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "ジヌ"
   },
   {
    "id": 23,
@@ -522,7 +550,8 @@
    "hobby": "フランス料理",
    "message": "アオハルって読みます🌸",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "雅"
   },
   {
    "id": 24,
@@ -542,7 +571,8 @@
    "hobby": "",
    "message": "",
    "instagram_qr": "",
-   "visible": true
+   "visible": true,
+   "table_name": "臣"
   }
  ]
 }
