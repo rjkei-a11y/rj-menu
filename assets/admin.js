@@ -619,6 +619,7 @@
     if (!s) {
       ed.innerHTML = `<div class="card"><h2>スタッフ一覧</h2>
         <p class="help">左の一覧からスタッフを選ぶと編集できます。「↑」「↓」で一覧ページの並び順を変えられます。</p>
+        ${(state.site.shop.sales_sort || {}).enabled ? '<p class="help">※ 現在、一覧ページは出勤確認票の「先月度売上」順に自動で並びます（トップ設定で変更）。ここの並び順は、売上が空欄の人の順番と、シートを読み込めない時に使われます。</p>' : ''}
         <p class="muted">登録数：${state.site.staff.length}人（公開中 ${state.site.staff.filter((x) => x.visible !== false).length}人）</p></div>`;
       return;
     }
@@ -815,6 +816,7 @@
     const sh = state.site.shop;
     const links = sh.links || (sh.links = {});
     const tl = sh.table_link || (sh.table_link = { enabled: false, db_url: '', show_shift: true, day_start_hour: 6 });
+    const ss = sh.sales_sort || (sh.sales_sort = { enabled: false, sheet_id: '' });
     const v = $('#view-shop');
     const imgField = (k, label, help) => `
       <label>${label}<img class="thumb" src="${esc(imgSrc(sh[k]))}" alt="">
@@ -849,6 +851,16 @@
         </form>
       </div>
       <div class="card">
+        <h2>スタッフ一覧の並び順</h2>
+        <form id="sort-form">
+          <div class="checks">
+            <label><input type="checkbox" name="enabled" ${ss.enabled ? 'checked' : ''}>出勤確認票の「先月度売上」が高い順に自動で並べる</label>
+          </div>
+          <label>出勤確認票（スプレッドシート）のID<input type="text" name="sheet_id" value="${esc(ss.sheet_id || '')}"></label>
+          <p class="help">今月の「出勤時間管理シート{月}月」タブ（まだ無ければ前月のタブ）の売上で並べます。売上が空欄の人・シートに載っていない人は、スタッフ画面の並び順で後ろに付きます。<br>シートを読み込めない時は、スタッフ画面の並び順で表示されます。</p>
+        </form>
+      </div>
+      <div class="card">
         <h2>画像</h2>
         <div class="grid2">
           ${imgField('header_logo', 'ヘッダーのロゴ（全ページ上部）')}
@@ -866,6 +878,15 @@
     };
     $('#shop-form').addEventListener('change', (e) => applyShop(e.currentTarget));
     $('#link-form').addEventListener('submit', (e) => e.preventDefault());
+    $('#sort-form').addEventListener('submit', (e) => e.preventDefault());
+    $('#sort-form').addEventListener('change', (e) => {
+      const f = e.currentTarget;
+      ss.enabled = f.enabled.checked;
+      const m = f.sheet_id.value.trim().match(/\/d\/([\w-]+)/); // URLを貼っても可
+      ss.sheet_id = m ? m[1] : f.sheet_id.value.trim();
+      f.sheet_id.value = ss.sheet_id;
+      markDirty();
+    });
     $('#link-form').addEventListener('change', (e) => {
       const f = e.currentTarget;
       tl.enabled = f.enabled.checked;

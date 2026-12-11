@@ -16,6 +16,10 @@
    "db_url": "https://rjtable-cdd5c-default-rtdb.asia-southeast1.firebasedatabase.app",
    "show_shift": true,
    "day_start_hour": 6
+  },
+  "sales_sort": {
+   "enabled": true,
+   "sheet_id": "1e0ICZgnsfL8BAardaie5MaE4sZHXcqpRrojauzh9uP4"
   }
  },
  "system": {
@@ -465,6 +469,29 @@
    "table_name": "りおん"
   },
   {
+   "id": 23,
+   "slug": "sclass_miyabi",
+   "name": "青春 雅",
+   "name_en": "",
+   "position": "",
+   "thumb": "uploads/staff/20260912_Miyabi-Aoharu_00.jpg",
+   "photos": [
+    "uploads/staff/20260912_Miyabi-Aoharu_01.jpg",
+    "uploads/staff/MiyabiAoharu_01.jpg",
+    "uploads/staff/miyabi_01_0.jpg"
+   ],
+   "birthday": "1997-11-17",
+   "age": "28",
+   "height": "175",
+   "blood": "O型",
+   "birthplace": "大都会",
+   "hobby": "フランス料理",
+   "message": "アオハルって読みます🌸",
+   "instagram_qr": "",
+   "visible": true,
+   "table_name": "雅"
+  },
+  {
    "id": 20,
    "slug": "rj_neru",
    "name": "ねる",
@@ -485,29 +512,6 @@
    "instagram_qr": "uploads/staff/rj_neru_qr.jpg",
    "visible": true,
    "table_name": "ねる"
-  },
-  {
-   "id": 21,
-   "slug": "rj_shun",
-   "name": "旬",
-   "name_en": "",
-   "position": "",
-   "thumb": "uploads/staff/shun_00.jpg",
-   "photos": [
-    "uploads/staff/shun_00.jpg",
-    "uploads/staff/shun_01_0-3.jpg",
-    "uploads/staff/shun_02_0-1.jpg"
-   ],
-   "birthday": "",
-   "age": "",
-   "height": "177",
-   "blood": "",
-   "birthplace": "",
-   "hobby": "サッカー・撮影",
-   "message": "",
-   "instagram_qr": "",
-   "visible": true,
-   "table_name": "旬"
   },
   {
    "id": 22,
@@ -531,27 +535,27 @@
    "table_name": "ジヌ"
   },
   {
-   "id": 23,
-   "slug": "sclass_miyabi",
-   "name": "青春 雅",
+   "id": 21,
+   "slug": "rj_shun",
+   "name": "旬",
    "name_en": "",
    "position": "",
-   "thumb": "uploads/staff/20260912_Miyabi-Aoharu_00.jpg",
+   "thumb": "uploads/staff/shun_00.jpg",
    "photos": [
-    "uploads/staff/20260912_Miyabi-Aoharu_01.jpg",
-    "uploads/staff/MiyabiAoharu_01.jpg",
-    "uploads/staff/miyabi_01_0.jpg"
+    "uploads/staff/shun_00.jpg",
+    "uploads/staff/shun_01_0-3.jpg",
+    "uploads/staff/shun_02_0-1.jpg"
    ],
-   "birthday": "1997-11-17",
-   "age": "28",
-   "height": "175",
-   "blood": "O型",
-   "birthplace": "大都会",
-   "hobby": "フランス料理",
-   "message": "アオハルって読みます🌸",
+   "birthday": "",
+   "age": "",
+   "height": "177",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "サッカー・撮影",
+   "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "雅"
+   "table_name": "旬"
   },
   {
    "id": 24,

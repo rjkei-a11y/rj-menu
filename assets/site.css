@@ -45,6 +45,8 @@ header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10
 .linkWrap li a:hover { background-color: #555; color: #fff; }
 
 /* staff list */
+.staffList.is-sorting { opacity: 0; }
+.staffList { transition: opacity .25s; }
 .staffList { display: flex; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; align-content: flex-start; }
 /* 画面サイズに関係なく常に1行4人。写真・文字は画面幅に合わせて伸縮 */
 .staffList-item { width: 25%; padding: 0 clamp(3px, 1vw, 5px); margin-bottom: clamp(18px, 5vw, 50px); }

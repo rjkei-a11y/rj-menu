@@ -161,6 +161,111 @@
     });
     inr.appendChild(ul);
     main.replaceChildren(inr);
+    sortBySales(site, ul);
+  }
+
+  // ===== 並び順：出勤確認票の「先月度売上」順（毎月自動） =====
+  // 読み込めない・載っていない場合は管理画面の並び順のまま
+  async function sortBySales(site, ul) {
+    const cfg = site.shop.sales_sort || {};
+    if (!cfg.enabled || !cfg.sheet_id) return;
+    ul.classList.add('is-sorting');
+    const reveal = () => ul.classList.remove('is-sorting');
+    const timer = setTimeout(reveal, 3000); // 遅い時は待たずに表示（後から並び替え）
+    try {
+      const [sales, aliases] = await Promise.all([fetchSales(cfg.sheet_id), fetchAliases(site)]);
+      if (!sales) return;
+      const rank = (st) => {
+        const keys = [st.table_name, st.name].filter(Boolean);
+        for (const k of keys) {
+          for (const n of [k, ...((aliases || {})[k] || [])]) if (sales.has(n)) return sales.get(n);
+        }
+        return null;
+      };
+      const order = site.staff.filter((st) => st.visible !== false).map((st, i) => ({ st, i, r: rank(st) }));
+      order.sort((a, b) => {
+        if (a.r && b.r) return b.r.value - a.r.value || a.r.row - b.r.row;
+        if (a.r) return -1;
+        if (b.r) return 1;
+        return a.i - b.i;
+      });
+      for (const { st } of order) {
+        const li = ul.querySelector(`[data-staff="${CSS.escape(st.slug)}"]`);
+        if (li) ul.appendChild(li);
+      }
+    } catch (e) {
+      console.warn('出勤確認票の売上を読み込めませんでした', e);
+    } finally {
+      clearTimeout(timer);
+      reveal();
+    }
+  }
+
+  // 当月の「出勤時間管理シート{月}月」タブ（無ければ前月タブ）から 名前→{value,row} を作る
+  async function fetchSales(sheetId) {
+    const jst = new Date(Date.now() + 9 * 3600000);
+    const m = jst.getUTCMonth() + 1;
+    for (const month of [m, m === 1 ? 12 : m - 1]) {
+      try {
+        const u = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('出勤時間管理シート' + month + '月')}&t=${Date.now()}`;
+        const r = await fetch(u, { cache: 'no-store' });
+        if (!r.ok) continue;
+        const map = parseSalesCsv(await r.text(), month);
+        if (map && map.size) return map;
+      } catch (e) { /* 次の候補へ */ }
+    }
+    return null;
+  }
+
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell.trim()); cell = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell.trim()); rows.push(row); row = []; cell = '';
+      } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+    return rows;
+  }
+
+  function parseSalesCsv(text, month) {
+    const rows = parseCsv(text);
+    // 別の月のタブが返ってきた場合（タブが無い時など）は使わない
+    const first = rows.flat().find((c) => c);
+    if (!first || !new RegExp('^' + month + '月').test(first)) return null;
+    const hIdx = rows.findIndex((r) => r.some((c) => c.includes('先月度売上')));
+    if (hIdx < 0) return null;
+    const h = rows[hIdx];
+    let salesCol = -1;
+    h.forEach((c, i) => { if (c.includes('先月度売上')) salesCol = i; }); // 左右に2ブロックある時は右（当月）
+    let nameCol = -1;
+    h.forEach((c, i) => { if (i < salesCol && c.includes('従業員名')) nameCol = i; });
+    if (nameCol < 0) return null;
+    const map = new Map();
+    for (let i = hIdx + 1; i < rows.length; i++) {
+      const name = (rows[i][nameCol] || '').trim();
+      if (name === '下限') break;
+      if (!name || map.has(name)) continue;
+      const v = parseFloat(String(rows[i][salesCol] || '').replace(/[,，\s万円]/g, ''));
+      if (Number.isFinite(v)) map.set(name, { value: v, row: i });
+    }
+    return map;
+  }
+
+  async function fetchAliases(site) {
+    const db = (site.shop.table_link || {}).db_url;
+    if (!db) return {};
+    try {
+      const r = await fetch(db.replace(/\/+$/, '') + '/staffAliases.json', { cache: 'no-store' });
+      return (r.ok && (await r.json())) || {};
+    } catch (e) { return {}; }
   }
 
   // ---------- スタッフ詳細 ----------
