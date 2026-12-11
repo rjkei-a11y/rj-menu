@@ -82,11 +82,14 @@
     const load = async () => {
       try {
         const get = (path) => fetch(`${base}/${path}.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-        const [names, dayStatus, shiftStart] = await Promise.all([get('staff'), get('staffDayStatus'), get('staffShiftStart')]);
+        const [names, dayStatus, shiftStart, ready] = await Promise.all([
+          get('staff'), get('staffDayStatus'), get('staffShiftStart'), get('publicReadyTime').catch(() => null),
+        ]);
         applyAttendance(site, cfg, {
           names: Array.isArray(names) ? names : [],
           dayStatus: dayStatus || {},
           shiftStart: shiftStart || {},
+          ready: ready || null,
         });
       } catch (e) {
         console.warn('卓管理アプリの出勤情報を読み込めませんでした', e);
@@ -115,8 +118,12 @@
     const entry = data.dayStatus[name];
     const status = entry && (entry.timestamp || 0) >= since ? entry.status : null;
     if (status === 'off' || status === 'paid_off') return { off: true };
-    if (status === 'half_off') return { time: '22:30', note: '半休' };
-    return { time: cfg.show_shift === false ? '' : data.shiftStart[name] || '' };
+    // 卓管理アプリが「本日出勤の内訳」と同じ判定（同伴・ヘアメ反映済み）で公開している今日の時刻を優先。
+    // 今日分が無ければ出勤時間管理シートの時間。同伴かどうかは表示せず、出勤時間として見せる
+    const r = data.ready;
+    const today = r && (r.updatedAt || 0) >= since && r.times ? r.times[name] : '';
+    if (status === 'half_off') return { time: cfg.show_shift === false ? '' : today || '22:30', note: '半休' };
+    return { time: cfg.show_shift === false ? '' : today || data.shiftStart[name] || '' };
   }
 
   function applyAttendance(site, cfg, data) {
