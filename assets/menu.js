@@ -12,10 +12,27 @@
 
   const store = new URLSearchParams(location.search).get('store') || '';
 
-  fetch('/api/menu?store=' + encodeURIComponent(store))
+  // data/menu.json を読み込み、店舗ごとの表示設定を反映する（?t= はキャッシュ回避）
+  fetch('data/menu.json?t=' + Date.now(), { cache: 'no-store' })
     .then((r) => r.json())
-    .then(render)
+    .then((all) => render(forStore(all, store)))
     .catch(() => { $('#js-menu-list').innerHTML = '<p class="menu__loading">メニューを読み込めませんでした。</p>'; });
+
+  function forStore(all, slug) {
+    const st = all.stores.find((s) => s.slug === slug) || all.stores[0] || null;
+    const s = st ? st.slug : '';
+    const shown = (c) => c.visible !== false && !(c.hidden_stores || []).includes(s);
+    return {
+      store: st,
+      categories: all.categories.filter(shown).map((p) => ({
+        ...p,
+        children: p.children.filter(shown).map((c) => ({
+          ...c,
+          items: c.items.filter((i) => i.visible !== false && (!(i.stores || []).length || i.stores.includes(s))),
+        })),
+      })),
+    };
+  }
 
   function render(data) {
     const st = data.store || {};

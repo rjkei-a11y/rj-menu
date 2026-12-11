@@ -74,3 +74,7 @@ table.items .taxed{font-size:12px;color:#888;white-space:nowrap}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:8px;z-index:50}
 .toast.is-err{background:#b00020}
 @media (max-width:820px){.layout{grid-template-columns:1fr}.side{max-height:40vh}.grid4{grid-template-columns:1fr 1fr}.topbar{flex-wrap:wrap}}
+.dirty{font-size:12px;color:#ffcf66}
+.btn:disabled{opacity:.45;cursor:default}
+#publish{background:#c9a43a;border-color:#c9a43a;color:#111;font-weight:bold}
+#publish:hover:not(:disabled){background:#e0b94a}

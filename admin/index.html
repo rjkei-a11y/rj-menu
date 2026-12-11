@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>メニュー管理</title>
-<link rel="stylesheet" href="/assets/admin.css">
+<link rel="stylesheet" href="../assets/admin.css">
 </head>
 <body>
 <div id="login" class="login" hidden>
   <form id="login-form" class="login__box">
     <h1>メニュー管理</h1>
-    <label>パスワード<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <p class="help" style="margin:0 0 14px">保存先: <b id="repo-name"></b><br>GitHubで発行した「アクセストークン」を入力してください。この端末のブラウザに記憶されます。</p>
+    <label>アクセストークン<input type="password" name="token" autocomplete="off" required autofocus placeholder="github_pat_…"></label>
     <button class="btn btn--primary" type="submit">ログイン</button>
     <p class="err" id="login-err"></p>
   </form>
@@ -25,9 +26,10 @@
       <button class="tab" data-view="stores">店舗設定</button>
     </nav>
     <div class="topbar__right">
+      <span id="dirty" class="dirty" hidden>未保存の変更があります</span>
+      <button class="btn btn--primary" id="publish" disabled>保存して公開</button>
       <select id="preview-store" title="プレビューする店舗"></select>
-      <a id="preview-link" class="btn" target="_blank" rel="noopener">公開ページを見る ↗</a>
-      <a class="btn" href="/api/admin/export">バックアップ</a>
+      <a id="preview-link" class="btn" target="_blank" rel="noopener">公開ページ ↗</a>
       <button class="btn" id="logout">ログアウト</button>
     </div>
   </header>
@@ -47,6 +49,6 @@
 </div>
 
 <div id="toast" class="toast" hidden></div>
-<script src="/assets/admin.js"></script>
+<script src="../assets/admin.js"></script>
 </body>
 </html>

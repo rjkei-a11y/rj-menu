@@ -3,7 +3,7 @@
 ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
 @font-face {
 	font-family: "BebasRegular";
-	src: url(/assets/Bebas-Regular.ttf) format("truetype");
+	src: url(Bebas-Regular.ttf) format("truetype");
 }
 
 :root {
@@ -292,7 +292,7 @@ button {
 	top: 50%;
 	width: 43px;
 	height: 52px;
-	background-image: url(/assets/menu_leaf.png);
+	background-image: url(menu_leaf.png);
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: contain;
