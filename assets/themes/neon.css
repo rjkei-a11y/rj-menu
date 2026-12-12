@@ -1,0 +1,21 @@
+@charset "UTF-8";
+/* デザイン：ネオン・クラブ（パープル×シアン）（管理画面「トップ設定」→「デザイン」で選択） */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800&display=swap');
+body{background:#07060d !important;background-image:radial-gradient(ellipse at 10% 10%,rgba(155,60,255,.35) 0%,rgba(7,6,13,0) 45%),radial-gradient(ellipse at 90% 80%,rgba(0,220,255,.25) 0%,rgba(7,6,13,0) 45%),linear-gradient(transparent 95%,rgba(255,255,255,.03) 95%) !important;background-size:auto,auto,100% 32px !important;background-attachment:fixed !important;color:#f2f0ff}
+body{font-family:'M PLUS 1p',sans-serif}
+header .logo img{filter:drop-shadow(0 0 6px rgba(255,214,120,.8))}
+.centerLogo img{filter:invert(1) drop-shadow(0 0 8px #b46cff)}
+.linkWrap li a{background:rgba(20,10,40,.6);border:2px solid #b46cff;color:#fff !important;border-radius:12px;box-shadow:0 0 12px #b46cff,inset 0 0 12px rgba(180,108,255,.4);text-shadow:0 0 8px #e3c8ff}
+.staffList-item .rankingThum{border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #b46cff,0 0 14px rgba(0,220,255,.55)}
+.staffList-item .name{color:#fff;text-shadow:0 0 8px rgba(180,108,255,.9)}
+.attendance{color:#5ff0ff}
+.systemList{background:rgba(20,10,40,.6) !important;border:2px solid #b46cff;border-radius:14px;box-shadow:0 0 14px #b46cff,inset 0 0 18px rgba(0,220,255,.15);color:#f2f0ff}
+.systemList th{color:#5ff0ff;text-shadow:0 0 6px #00c2ff}
+.systemList tr{border-bottom-color:rgba(180,108,255,.45) !important}
+.profileWrap{color:#f2f0ff}
+.profileWrap .ttl{border-bottom-color:#b46cff;color:#fff;text-shadow:0 0 8px rgba(180,108,255,.9)}
+.profileWrap .inrTtl{color:#5ff0ff}
+.slider{border-radius:12px;box-shadow:0 0 0 2px #b46cff,0 0 16px rgba(0,220,255,.5)}
+.nomalBtn a{background:rgba(20,10,40,.6);border:2px solid #b46cff;border-radius:12px;box-shadow:0 0 12px #b46cff,inset 0 0 12px rgba(180,108,255,.4);text-shadow:0 0 8px #e3c8ff}
+.slider__dots button{background:#b46cff}
+.system-text{color:#f2f0ff}

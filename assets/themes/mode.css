@@ -1,0 +1,22 @@
+@charset "UTF-8";
+/* デザイン：モノトーン・モード（雑誌・ハイブランド風）（管理画面「トップ設定」→「デザイン」で選択） */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Bodoni+Moda:wght@600&display=swap');
+body{background:#efeeea !important;background-image:none !important;color:#111}
+body{font-family:'Noto Serif JP',serif}
+header{border-bottom:1px solid #111;margin:0 40px 30px}
+header .logo img{filter:grayscale(1) brightness(0)}
+.centerLogo img{filter:grayscale(1)}
+.linkWrap li a{background:#111;border:none;border-radius:0;color:#fff !important;letter-spacing:.4em}
+.linkWrap li a:hover{background:#444}
+.staffList-item .name{color:#111;font-family:'Noto Serif JP',serif;letter-spacing:.15em}
+.staffList-item .rankingThum img{filter:contrast(1.05)}
+.attendance{color:#111;font-weight:500;letter-spacing:.12em}
+.systemList{background:#fff !important;border:2px solid #111;color:#111}
+.systemList th{color:#111;letter-spacing:.2em}
+.systemList tr{border-bottom-color:#111 !important}
+.profileWrap{color:#111}
+.profileWrap .ttl{border-bottom-color:#111;font-family:'Noto Serif JP',serif;letter-spacing:.15em}
+.profileWrap .inrTtl{color:#111}
+.nomalBtn a{background:#111;border-radius:0;letter-spacing:.2em}
+.slider__dots button{background:#111}
+.system-text{color:#111}

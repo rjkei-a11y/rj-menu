@@ -1,0 +1,19 @@
+@charset "UTF-8";
+/* デザイン：ブラック×ゴールド（高級ラウンジ）（管理画面「トップ設定」→「デザイン」で選択） */
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Cormorant+Garamond:wght@600&display=swap');
+body{background:#0a0a0c !important;background-image:radial-gradient(ellipse 80% 50% at 50% 0%,#3a2f1a 0%,rgba(10,10,12,0) 70%),radial-gradient(ellipse 60% 40% at 50% 100%,#1f1a10 0%,rgba(10,10,12,0) 70%) !important;color:#e9dfc6}
+body{font-family:'Shippori Mincho',serif}
+.centerLogo img{filter:invert(1) sepia(1) saturate(2.2) hue-rotate(5deg) brightness(.85)}
+.linkWrap li a{background:transparent;border:1px solid #c9a961;color:#e8d29b !important;border-radius:0;letter-spacing:.3em;font-family:'Shippori Mincho',serif;box-shadow:inset 0 0 0 4px #0a0a0c,inset 0 0 0 5px rgba(201,169,97,.35)}
+.staffList-item .name{color:#f1e6c8;font-family:'Shippori Mincho',serif}
+.staffList-item .rankingThum{outline:1px solid rgba(201,169,97,.55);outline-offset:4px}
+.attendance{color:#d4b469}
+.systemList{background:rgba(20,17,10,.85) !important;border:1px solid #c9a961;outline:1px solid rgba(201,169,97,.35);outline-offset:6px;color:#eadfc4}
+.systemList th{color:#d9b866}
+.systemList tr{border-bottom-color:rgba(201,169,97,.4) !important}
+.profileWrap{color:#eadfc4}
+.profileWrap .ttl{border-bottom-color:#c9a961;color:#f1e6c8;font-family:'Shippori Mincho',serif}
+.profileWrap .inrTtl{color:#d9b866}
+.nomalBtn a{background:transparent;border:1px solid #c9a961;color:#e8d29b !important;box-shadow:inset 0 0 0 4px #0a0a0c,inset 0 0 0 5px rgba(201,169,97,.35)}
+.slider__dots button{background:#c9a961}
+.system-text{color:#eadfc4}

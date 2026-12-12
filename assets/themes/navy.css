@@ -1,0 +1,21 @@
+@charset "UTF-8";
+/* デザイン：ミッドナイトネイビー×シャンパン（夜景・ガラス）（管理画面「トップ設定」→「デザイン」で選択） */
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap');
+body{background:#0c1426 !important;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff5,transparent),radial-gradient(1px 1px at 88% 60%,#fff7,transparent),radial-gradient(ellipse at 20% 0%,#24406e 0%,rgba(12,20,38,0) 55%),radial-gradient(ellipse at 100% 100%,#3b2f55 0%,rgba(12,20,38,0) 50%),linear-gradient(160deg,#0c1426,#15223f 60%,#0a1020) !important;background-attachment:fixed !important;color:#e9edf5}
+body{font-family:'Zen Kaku Gothic New',sans-serif}
+.centerLogo img{filter:invert(1) brightness(1.1) sepia(.35)}
+.linkWrap li a{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(232,212,176,.6);color:#f3e3c3 !important;border-radius:999px}
+.staffList-item > a{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 8px 4px;backdrop-filter:blur(6px)}
+.staffList-item .rankingThum{border-radius:10px;overflow:hidden}
+.staffList-item .name{color:#fff}
+.attendance{color:#e8d4b0}
+.systemList{background:rgba(255,255,255,.07) !important;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:18px;color:#e9edf5}
+.systemList th{color:#e8d4b0}
+.systemList tr{border-bottom-color:rgba(255,255,255,.15) !important}
+.profileWrap{color:#e9edf5}
+.profileWrap .ttl{border-bottom-color:rgba(232,212,176,.6);color:#fff}
+.profileWrap .inrTtl{color:#e8d4b0}
+.slider{border-radius:14px}
+.nomalBtn a{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(232,212,176,.6);color:#f3e3c3 !important;border-radius:999px}
+.slider__dots button{background:#fff}
+.system-text{color:#e9edf5}

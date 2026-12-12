@@ -837,6 +837,11 @@
         </form>
       </div>
       <div class="card">
+        <h2>デザイン（背景・雰囲気）</h2>
+        <p class="help">選んで「保存して公開」を押すと、トップ・料金システム・スタッフ一覧・スタッフ詳細のデザインが切り替わります。「お試し表示」で公開前に見た目を確認できます。</p>
+        <div class="theme-grid" id="theme-grid"><p class="muted">読み込み中…</p></div>
+      </div>
+      <div class="card">
         <h2>卓管理アプリとの連動</h2>
         <form id="link-form">
           <div class="checks">
@@ -877,6 +882,7 @@
       markDirty();
     };
     $('#shop-form').addEventListener('change', (e) => applyShop(e.currentTarget));
+    renderThemeGrid(sh);
     $('#link-form').addEventListener('submit', (e) => e.preventDefault());
     $('#sort-form').addEventListener('submit', (e) => e.preventDefault());
     $('#sort-form').addEventListener('change', (e) => {
@@ -909,6 +915,34 @@
       sh[b.dataset.upload] = await addImage(file);
       changed();
     })));
+  }
+
+  // デザイン一覧（assets/themes/themes.json）。新しいデザインはこのファイルに追加すると選択肢に出る
+  let themeList = null;
+  async function renderThemeGrid(sh) {
+    const grid = $('#theme-grid');
+    if (!grid) return;
+    if (!themeList) {
+      try {
+        const r = await fetch('../assets/themes/themes.json?t=' + Date.now(), { cache: 'no-store' });
+        themeList = (await r.json()).themes || [];
+      } catch (e) { themeList = [{ key: 'default', name: 'デフォルト', note: '' }]; }
+    }
+    const cur = sh.theme || 'default';
+    grid.innerHTML = themeList.map((t) => `
+      <label class="theme-card ${t.key === cur ? 'is-active' : ''}">
+        <input type="radio" name="theme" value="${esc(t.key)}" ${t.key === cur ? 'checked' : ''}>
+        <img src="../assets/themes/${encodeURIComponent(t.key)}.jpg" alt="" loading="lazy">
+        <span class="theme-card__name">${esc(t.name)}</span>
+        ${t.note ? `<span class="theme-card__note">${esc(t.note)}</span>` : ''}
+        <a class="btn btn--sm" href="../staff/?theme=${encodeURIComponent(t.key)}" target="_blank" rel="noopener">お試し表示 ↗</a>
+      </label>`).join('');
+    $$('input[name=theme]', grid).forEach((r) => r.addEventListener('change', () => {
+      sh.theme = r.value;
+      $$('.theme-card', grid).forEach((c) => c.classList.toggle('is-active', c.contains(r)));
+      markDirty();
+      toast('デザインを変更しました（「保存して公開」で反映されます）');
+    }));
   }
 
   function renameStoreSlug(from, to) {

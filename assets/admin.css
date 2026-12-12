@@ -86,3 +86,14 @@ table.items .taxed{font-size:12px;color:#888;white-space:nowrap}
 .snode img{width:32px;height:48px;object-fit:cover;border-radius:3px;background:#eee;flex:none}
 .photo-row{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .photo-row .imgcard img{aspect-ratio:2/3;object-fit:cover}
+
+/* デザイン選択 */
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.theme-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 2px solid #e3e3e3; border-radius: 10px; cursor: pointer; background: #fff; }
+.theme-card.is-active { border-color: #a39057; box-shadow: 0 0 0 3px rgba(163,144,87,.18); }
+.theme-card input { position: absolute; opacity: 0; pointer-events: none; }
+.theme-card img { width: 100%; aspect-ratio: 440 / 280; object-fit: cover; border-radius: 6px; border: 1px solid #eee; }
+.theme-card__name { font-weight: 700; font-size: 13px; }
+.theme-card__note { font-size: 12px; color: #888; }
+.theme-card.is-active .theme-card__name::before { content: '✓ '; color: #a39057; }
+.theme-card .btn { align-self: flex-start; }

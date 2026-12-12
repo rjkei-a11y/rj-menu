@@ -15,9 +15,38 @@
   const url = (p) => (!p || /^(https?:|data:|blob:|\/)/.test(p) ? p : ROOT + p);
   const main = $('#js-main');
 
+  // ---------- デザイン（管理画面「トップ設定」→「デザイン」で選択） ----------
+  // 前回のデザインをこの端末に覚えておき、読み込み直後から適用する（毎回デフォルトが一瞬見えるのを防ぐ）
+  // デザインの一覧は assets/themes/themes.json。key と同じ名前の assets/themes/{key}.css を読み込む
+  // ?theme=xxx を付けると、公開前のお試し表示になる（この端末の記憶も変えない）
+  const PREVIEW_THEME = new URLSearchParams(location.search).get('theme');
+  function applyTheme(key) {
+    if (PREVIEW_THEME) key = PREVIEW_THEME;
+    const k = /^[a-z0-9_-]+$/.test(key || '') ? key : 'default';
+    if (!PREVIEW_THEME) {
+      try { localStorage.setItem('site_theme', k); } catch (e) { /* 保存できなくても表示は続ける */ }
+    }
+    let link = document.getElementById('js-theme');
+    if (k === 'default') { if (link) link.remove(); body.dataset.theme = 'default'; return; }
+    if (link && link.dataset.key === k) return;
+    const next = document.createElement('link');
+    next.rel = 'stylesheet';
+    next.id = 'js-theme';
+    next.dataset.key = k;
+    next.href = ROOT + 'assets/themes/' + k + '.css';
+    // 切り替え時はCSSが届くまで隠す（最大1.5秒）
+    document.documentElement.style.visibility = 'hidden';
+    const show = () => { document.documentElement.style.visibility = ''; };
+    next.onload = show; next.onerror = show; setTimeout(show, 1500);
+    if (link) link.replaceWith(next); else document.head.appendChild(next);
+    body.dataset.theme = k;
+  }
+  try { const saved = PREVIEW_THEME || localStorage.getItem('site_theme'); if (saved) applyTheme(saved); } catch (e) { /* 無視 */ }
+
   fetch(ROOT + 'data/site.json?t=' + Date.now(), { cache: 'no-store' })
     .then((r) => r.json())
     .then((site) => {
+      applyTheme(site.shop.theme);
       renderHeader(site.shop);
       ({ top: renderTop, system: renderSystem, staff: renderStaff, profile: renderProfile })[PAGE](site);
       if (PAGE === 'staff' || PAGE === 'profile') startAttendance(site);
