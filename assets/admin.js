@@ -65,7 +65,7 @@
 
   function usedImages() {
     const s = new Set();
-    for (const st of state.data.stores) { s.add(st.title_image); s.add(st.bg_image); }
+    for (const st of state.data.stores) { s.add(st.title_image); s.add(st.bg_image); (st.top_slides || []).forEach((x) => s.add(x)); }
     for (const p of state.data.categories) for (const c of p.children) for (const i of c.items) if (i.image) s.add(i.image);
     const sh = state.site.shop;
     [sh.header_logo, sh.center_logo, sh.bg_image, sh.default_photo].forEach((x) => s.add(x));
@@ -514,6 +514,22 @@
           </div>
           <button class="btn btn--primary" type="submit">変更を反映</button>
         </form>
+        <h3 class="slides-ttl">DRINK-TOP のスライド画像<span class="spacer"></span>
+          <a class="btn btn--sm" href="../menu/top/?store=${encodeURIComponent(s.slug)}" target="_blank" rel="noopener">表示を確認 ↗</a></h3>
+        <div class="help">トップの「ドリンク・フードメニュー」を押すと最初に出る画面です（3秒ごとに自動で切り替わります）。横長の画像（元サイトは 1000×500）がおすすめ。1枚もない場合は、この画面を飛ばして各種ドリンクのページを直接開きます。</div>
+        <div class="slides">${(s.top_slides || []).map((x, k, arr) => `
+          <div class="slide" data-k="${k}">
+            <img src="${esc(imgSrc(x))}" alt="">
+            <div class="slide__ops">
+              <span>${k + 1}枚目</span><span class="spacer"></span>
+              <button type="button" class="btn btn--sm" data-mv="-1" ${k === 0 ? 'disabled' : ''} title="前へ">←</button>
+              <button type="button" class="btn btn--sm" data-mv="1" ${k === arr.length - 1 ? 'disabled' : ''} title="後ろへ">→</button>
+              <button type="button" class="btn btn--sm" data-rep title="画像を差し替え">差替</button>
+              <button type="button" class="btn btn--sm btn--danger" data-rm title="削除">削除</button>
+            </div>
+          </div>`).join('')}
+        </div>
+        <button type="button" class="btn btn--sm" data-add-slide>＋ スライド画像を追加</button>
       </div>`).join('') + `<button class="btn" id="add-store">＋ 店舗を追加</button>`;
 
     $$('.store', v).forEach((card) => {
@@ -534,6 +550,37 @@
         s[b.dataset.upload] = await addImage(file);
         changed();
       })));
+      // DRINK-TOP のスライド：追加・差し替え・並べ替え・削除
+      const slidesChanged = () => { changed(); renderStores(); };
+      $('[data-add-slide]', card).addEventListener('click', run(async () => {
+        const files = await pickFile(true);
+        if (!files.length) return;
+        const added = [];
+        for (const f of files) added.push(await addImage(f));
+        s.top_slides = (s.top_slides || []).concat(added);
+        slidesChanged();
+      }));
+      $$('.slide', card).forEach((row) => {
+        const k = Number(row.dataset.k);
+        $$('[data-mv]', row).forEach((b) => b.addEventListener('click', () => {
+          const j = k + Number(b.dataset.mv);
+          const a = s.top_slides;
+          if (j < 0 || j >= a.length) return;
+          [a[k], a[j]] = [a[j], a[k]];
+          slidesChanged();
+        }));
+        $('[data-rep]', row).addEventListener('click', run(async () => {
+          const [file] = await pickFile(false);
+          if (!file) return;
+          s.top_slides[k] = await addImage(file);
+          slidesChanged();
+        }));
+        $('[data-rm]', row).addEventListener('click', () => {
+          if (!confirm(`${k + 1}枚目のスライドを削除しますか？`)) return;
+          s.top_slides.splice(k, 1);
+          slidesChanged();
+        });
+      });
       $('[data-del]', card).addEventListener('click', () => {
         if (!confirm(`店舗「${s.name || s.slug}」を削除しますか？（メニューデータは残ります）`)) return;
         state.data.stores.splice(state.data.stores.indexOf(s), 1);
@@ -546,7 +593,7 @@
       if (!/^[a-z0-9_-]+$/.test(slug)) return toast('スラッグは半角英小文字・数字・_・- で入力してください', true);
       if (state.data.stores.some((x) => x.slug === slug)) return toast('そのスラッグは既に使われています', true);
       const base = state.data.stores[0] || {};
-      state.data.stores.push({ slug, name: slug, subtitle: base.subtitle || '', title_image: base.title_image || '', bg_image: base.bg_image || '', tax_rate: base.tax_rate || 1.1 });
+      state.data.stores.push({ slug, name: slug, subtitle: base.subtitle || '', title_image: base.title_image || '', bg_image: base.bg_image || '', tax_rate: base.tax_rate || 1.1, top_slides: (base.top_slides || []).slice() });
       changed();
     });
   }

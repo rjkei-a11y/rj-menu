@@ -23,3 +23,6 @@ body[data-page="menu"] .menu__bg{display:none}
 body[data-page="menu"] .menu__content{background:rgba(20,17,10,.88);border:1px solid #c9a961;border-radius:0;outline:1px solid rgba(201,169,97,.35);outline-offset:6px}
 body[data-page="menu"] .menu__tabs--parent--home a,body[data-page="menu"] .menu__tabs--parent--item,body[data-page="menu"] .menu__tabs--child--item{border:1px solid rgba(201,169,97,.55);font-family:'Shippori Mincho',serif}
 body[data-page="menu"] .menu__tabs--parent--item.active,body[data-page="menu"] .menu__tabs--child--item.active{border-color:#c9a961}
+/* DRINK-TOP のボタン（各種ドリンクへ／BACK TO LIST） */
+body[data-page="menu"] .menu-top__home a{background:transparent;border:1px solid #c9a961;color:#e8d29b;letter-spacing:.15em}
+body[data-page="menu"] .menu-top__home a:hover{background:rgba(201,169,97,.12)}

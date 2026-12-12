@@ -71,7 +71,7 @@
     logo.appendChild(img);
     const ul = el('ul', 'linkWrap');
     const links = shop.links || {};
-    [['system', 'system/'], ['staff', 'staff/'], ['menu', 'menu/']].forEach(([k, href]) => {
+    [['system', 'system/'], ['staff', 'staff/'], ['menu', 'menu/top/']].forEach(([k, href]) => {
       if (links[k] === '') return; // 空欄ならボタンを出さない
       const li = el('li');
       const a = el('a', null, links[k] || k);

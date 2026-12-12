@@ -11,7 +11,9 @@
   const yen = (n) => '¥' + Number(n).toLocaleString('ja-JP');
 
   const store = new URLSearchParams(location.search).get('store') || '';
-  const ROOT = '../'; // サイトのルート（menu/ から見た相対パス）
+  const ROOT = document.body.dataset.root || '../'; // サイトのルート（menu/ から見た相対パス。menu/top/ は ../../）
+  const VIEW = document.body.dataset.view || 'list'; // top = DRINK-TOP（スライド）、list = 各種ドリンク
+  const storeQuery = store ? '?store=' + encodeURIComponent(store) : '';
   const url = (p) => (!p || /^(https?:|data:|blob:|\/)/.test(p) ? p : ROOT + p);
 
   // ---------- デザイン（管理画面「トップ設定」→「デザイン」。他のページと共通） ----------
@@ -45,8 +47,83 @@
   // data/menu.json を読み込み、店舗ごとの表示設定を反映する（?t= はキャッシュ回避）
   fetch(ROOT + 'data/menu.json?t=' + Date.now(), { cache: 'no-store' })
     .then((r) => r.json())
-    .then((all) => render(forStore(all, store)))
-    .catch(() => { $('#js-menu-list').innerHTML = '<p class="menu__loading">メニューを読み込めませんでした。</p>'; });
+    .then((all) => (VIEW === 'top' ? renderTopPage : render)(forStore(all, store)))
+    .catch(() => {
+      const list = $('#js-menu-list');
+      if (list) list.innerHTML = '<p class="menu__loading">メニューを読み込めませんでした。</p>';
+      else location.replace('../' + storeQuery); // DRINK-TOP が読めなければ各種ドリンクへ
+    });
+
+  // 見出し・ロゴ・背景など、両ページ共通の店舗設定
+  function applyStoreHead(st) {
+    if (st.subtitle) $('#js-subtitle').textContent = st.subtitle;
+    if (st.title_image) $('#js-title-image').src = url(st.title_image);
+    if (st.bg_image) $('#js-bg').src = url(st.bg_image);
+    if (st.name) document.title = 'メニュー – ' + st.name;
+  }
+  const hasTopSlides = (st) => ((st && st.top_slides) || []).some(Boolean);
+
+  // ---------- DRINK-TOP（元サイトの「ドリンク・フードメニュー」を押した最初の画面） ----------
+  function renderTopPage(data) {
+    const st = data.store || {};
+    const slides = (st.top_slides || []).filter(Boolean);
+    if (!slides.length) { location.replace('../' + storeQuery); return; } // スライド未設定なら各種ドリンクへ直行
+    applyStoreHead(st);
+    $('#js-to-list').href = '../' + storeQuery;
+    startSlider($('#js-top-slider'), $('#js-top-track'), $('#js-top-dots'), slides.map(url));
+  }
+
+  // ループ・自動再生（3秒ごと・移動1秒）・スワイプ・ドットで切り替え
+  function startSlider(box, track, dots, srcs) {
+    const n = srcs.length;
+    const make = (src) => { const d = el('div'); const im = el('img'); im.src = src; im.alt = ''; im.draggable = false; d.appendChild(im); return d; };
+    srcs.forEach((s) => track.appendChild(make(s)));
+    if (n < 2) return;
+    track.insertBefore(make(srcs[n - 1]), track.firstChild); // 両端に複製を置いて、途切れずにループさせる
+    track.appendChild(make(srcs[0]));
+    let pos = 1; let timer = null; let busy = false;
+    const dotBtns = srcs.map((_, i) => {
+      const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', (i + 1) + '枚目');
+      b.addEventListener('click', () => go(i + 1)); dots.appendChild(b); return b;
+    });
+    const offset = (p, dx) => `translateX(calc(${-p * 100}% - ${p * 20}px + ${dx || 0}px))`;
+    function place(animate, dx) {
+      track.style.transition = animate ? 'transform 1s ease' : 'none';
+      track.style.transform = offset(pos, dx);
+      dotBtns.forEach((b, i) => b.classList.toggle('is-active', i === ((pos - 1 + n) % n)));
+    }
+    let settleTimer = null;
+    function settle() {
+      clearTimeout(settleTimer);
+      busy = false;
+      if (pos === 0) { pos = n; place(false); } else if (pos === n + 1) { pos = 1; place(false); }
+    }
+    function go(p) {
+      if (busy || p === pos) return;
+      busy = true; pos = p; place(true); restart();
+      settleTimer = setTimeout(settle, 1100); // 画面が裏にある時など transitionend が来なくても止まらないように
+    }
+    track.addEventListener('transitionend', settle);
+    function restart() { clearInterval(timer); timer = setInterval(() => go(pos + 1), 3000); }
+    box.addEventListener('mouseenter', () => clearInterval(timer));
+    box.addEventListener('mouseleave', restart);
+    let sx = null; let sy = null; let dx = 0; let horiz = false;
+    box.addEventListener('touchstart', (e) => { if (busy) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; horiz = false; clearInterval(timer); }, { passive: true });
+    box.addEventListener('touchmove', (e) => {
+      if (sx == null) return;
+      dx = e.touches[0].clientX - sx;
+      if (!horiz && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.touches[0].clientY - sy)) horiz = true;
+      if (horiz) place(false, dx);
+    }, { passive: true });
+    box.addEventListener('touchend', () => {
+      if (sx == null) return;
+      sx = null;
+      if (horiz && Math.abs(dx) > 40) go(pos + (dx < 0 ? 1 : -1)); else { place(true); restart(); }
+    });
+    document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : restart()));
+    place(false);
+    restart();
+  }
 
   function forStore(all, slug) {
     const st = all.stores.find((s) => s.slug === slug) || all.stores[0] || null;
@@ -68,10 +145,13 @@
     const st = data.store || {};
     const rate = Number(st.tax_rate) || 1;
     const taxed = (n) => Math.round(n * rate);
-    if (st.subtitle) $('#js-subtitle').textContent = st.subtitle;
-    if (st.title_image) $('#js-title-image').src = url(st.title_image);
-    if (st.bg_image) $('#js-bg').src = url(st.bg_image);
-    if (st.name) document.title = 'メニュー – ' + st.name;
+    applyStoreHead(st);
+    // 「TOP」タブ：DRINK-TOP があればそこへ、なければサイトのトップへ（元サイトと同じ行き先）
+    const home = $('.menu__tabs--parent--home a');
+    if (home) {
+      home.removeAttribute('onclick');
+      home.href = hasTopSlides(st) ? 'top/' + storeQuery : ROOT;
+    }
 
     const parentWrap = $('#js-parent-tabs');
     const childWrap = $('#js-child-tabs');

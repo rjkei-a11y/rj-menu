@@ -613,3 +613,16 @@ button {
 .menu__list--text { display: none; }
 .text-base-type02__item--body--title .is-price { font-size: 14px; margin-left: 8px; }
 .menu__loading { padding: 40px 0; font-weight: bold; }
+
+/**ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
+ *  DRINK-TOP のスライダー（元サイトの Splide と同じ動き：ループ・3秒ごと・1秒で移動・余白20px）
+ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー*/
+.menu-top { position: relative; padding: 0 10px 40px; font-family: var(--fontNoToSansJp); }
+.mt-slider { overflow: hidden; touch-action: pan-y; }
+.mt-slider__track { display: flex; gap: 20px; will-change: transform; }
+.mt-slider__track > div { flex: 0 0 100%; }
+.mt-slider__track img { display: block; width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
+.mt-slider__dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.mt-slider__dots button { width: 8px; height: 8px; border-radius: 50%; background-color: var(--bgtTertiary); opacity: .7; transition: transform .2s; }
+.mt-slider__dots button.is-active { background-color: var(--bgSecondary); opacity: 1; transform: scale(1.4); }
+.menu-top__buttons { gap: 14px; padding-inline: 10px; }

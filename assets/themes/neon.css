@@ -26,3 +26,5 @@ body[data-page="menu"] .menu__content{background:rgba(20,10,40,.6);border:2px so
 body[data-page="menu"] .menu__tabs--parent--home a,body[data-page="menu"] .menu__tabs--parent--item,body[data-page="menu"] .menu__tabs--child--item{border:1px solid #b46cff;border-radius:10px}
 body[data-page="menu"] .menu__tabs--parent--item.active,body[data-page="menu"] .menu__tabs--child--item.active{background:linear-gradient(90deg,#7b3dff,#00c2ff);box-shadow:0 0 12px #b46cff}
 body[data-page="menu"] .menu__head--heading2{text-shadow:0 0 10px rgba(180,108,255,.9)}
+/* DRINK-TOP のボタン（各種ドリンクへ／BACK TO LIST） */
+body[data-page="menu"] .menu-top__home a{background:rgba(20,10,40,.6);border:1px solid #b46cff;color:#f2f0ff;border-radius:10px;box-shadow:0 0 12px rgba(180,108,255,.6)}

@@ -97,3 +97,11 @@ table.items .taxed{font-size:12px;color:#888;white-space:nowrap}
 .theme-card__note { font-size: 12px; color: #888; }
 .theme-card.is-active .theme-card__name::before { content: '✓ '; color: #a39057; }
 .theme-card .btn { align-self: flex-start; }
+
+/* DRINK-TOP のスライド画像（メニュー店舗設定） */
+.slides-ttl{display:flex;align-items:center;gap:8px;margin:22px 0 4px;font-size:15px;border-top:1px solid #eee;padding-top:16px}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0}
+.slide{border:1px solid #e3e3e3;border-radius:8px;padding:8px;background:#fafafa}
+.slide img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:4px;background:#eee;display:block}
+.slide__ops{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:#666}
+.slides-ttl .spacer,.slide__ops .spacer{flex:1}

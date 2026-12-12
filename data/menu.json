@@ -7,7 +7,13 @@
    "subtitle": "Men’s Collection Drink Menu",
    "title_image": "assets/menu_title-rain.png",
    "bg_image": "assets/menu.png",
-   "tax_rate": 1.507
+   "tax_rate": 1.507,
+   "top_slides": [
+    "uploads/menu_top_01.jpg",
+    "uploads/menu_top_02.jpg",
+    "uploads/menu_top_03.jpg",
+    "uploads/menu_top_04.jpg"
+   ]
   }
  ],
  "categories": [
