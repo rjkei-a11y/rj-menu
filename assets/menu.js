@@ -14,6 +14,34 @@
   const ROOT = '../'; // サイトのルート（menu/ から見た相対パス）
   const url = (p) => (!p || /^(https?:|data:|blob:|\/)/.test(p) ? p : ROOT + p);
 
+  // ---------- デザイン（管理画面「トップ設定」→「デザイン」。他のページと共通） ----------
+  // 前回のデザインをこの端末に覚えておき、読み込み直後から適用する。?theme=xxx はお試し表示（記憶しない）
+  const PREVIEW_THEME = new URLSearchParams(location.search).get('theme');
+  function applyTheme(key) {
+    if (PREVIEW_THEME) key = PREVIEW_THEME;
+    const k = /^[a-z0-9_-]+$/.test(key || '') ? key : 'default';
+    if (!PREVIEW_THEME) {
+      try { localStorage.setItem('site_theme', k); } catch (e) { /* 保存できなくても表示は続ける */ }
+    }
+    const link = document.getElementById('js-theme');
+    if (k === 'default') { if (link) link.parentNode.removeChild(link); return; }
+    if (link && link.dataset.key === k) return;
+    const next = document.createElement('link');
+    next.rel = 'stylesheet';
+    next.id = 'js-theme';
+    next.dataset.key = k;
+    next.href = ROOT + 'assets/themes/' + k + '.css';
+    document.documentElement.style.visibility = 'hidden';
+    const show = () => { document.documentElement.style.visibility = ''; };
+    next.onload = show; next.onerror = show; setTimeout(show, 1500);
+    if (link) link.parentNode.replaceChild(next, link); else document.head.appendChild(next);
+  }
+  try { const saved = PREVIEW_THEME || localStorage.getItem('site_theme'); if (saved) applyTheme(saved); } catch (e) { /* 無視 */ }
+  fetch(ROOT + 'data/site.json?t=' + Date.now(), { cache: 'no-store' })
+    .then((r) => r.json())
+    .then((site) => applyTheme((site.shop || {}).theme))
+    .catch(() => { /* 読めなければ今のデザインのまま */ });
+
   // data/menu.json を読み込み、店舗ごとの表示設定を反映する（?t= はキャッシュ回避）
   fetch(ROOT + 'data/menu.json?t=' + Date.now(), { cache: 'no-store' })
     .then((r) => r.json())

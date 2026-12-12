@@ -19,3 +19,8 @@ body{font-family:'Zen Kaku Gothic New',sans-serif}
 .nomalBtn a{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(232,212,176,.6);color:#f3e3c3 !important;border-radius:999px}
 .slider__dots button{background:#fff}
 .system-text{color:#e9edf5}
+/* ---- ドリンク・フードメニュー ---- */
+body[data-page="menu"]{--colorPrimary:#e9edf5;--colorSecondary:#e8d4b0;--borderPrimary:rgba(232,212,176,.7);--borderSecondary:rgba(232,212,176,.6);--buttonBgPrimary:rgba(255,255,255,.08);--colorQuaternary:#e9edf5;--bgSecondary:#e8d4b0;--colorTertiary:#14213d}
+body[data-page="menu"] .menu__bg{display:none}
+body[data-page="menu"] .menu__content{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:18px}
+body[data-page="menu"] .menu__tabs--parent--home a,body[data-page="menu"] .menu__tabs--parent--item,body[data-page="menu"] .menu__tabs--child--item{border:1px solid rgba(255,255,255,.18);border-radius:999px;backdrop-filter:blur(6px)}

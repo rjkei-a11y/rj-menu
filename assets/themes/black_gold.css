@@ -17,3 +17,9 @@ body{font-family:'Shippori Mincho',serif}
 .nomalBtn a{background:transparent;border:1px solid #c9a961;color:#e8d29b !important;box-shadow:inset 0 0 0 4px #0a0a0c,inset 0 0 0 5px rgba(201,169,97,.35)}
 .slider__dots button{background:#c9a961}
 .system-text{color:#eadfc4}
+/* ---- ドリンク・フードメニュー ---- */
+body[data-page="menu"]{--colorPrimary:#eadfc4;--colorSecondary:#d9b866;--borderPrimary:#c9a961;--borderSecondary:#c9a961;--buttonBgPrimary:rgba(255,255,255,.05);--colorQuaternary:#e8d29b;--bgSecondary:#c9a961;--colorTertiary:#111}
+body[data-page="menu"] .menu__bg{display:none}
+body[data-page="menu"] .menu__content{background:rgba(20,17,10,.88);border:1px solid #c9a961;border-radius:0;outline:1px solid rgba(201,169,97,.35);outline-offset:6px}
+body[data-page="menu"] .menu__tabs--parent--home a,body[data-page="menu"] .menu__tabs--parent--item,body[data-page="menu"] .menu__tabs--child--item{border:1px solid rgba(201,169,97,.55);font-family:'Shippori Mincho',serif}
+body[data-page="menu"] .menu__tabs--parent--item.active,body[data-page="menu"] .menu__tabs--child--item.active{border-color:#c9a961}

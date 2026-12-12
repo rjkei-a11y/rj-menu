@@ -19,3 +19,10 @@ header .logo img{filter:drop-shadow(0 0 6px rgba(255,214,120,.8))}
 .nomalBtn a{background:rgba(20,10,40,.6);border:2px solid #b46cff;border-radius:12px;box-shadow:0 0 12px #b46cff,inset 0 0 12px rgba(180,108,255,.4);text-shadow:0 0 8px #e3c8ff}
 .slider__dots button{background:#b46cff}
 .system-text{color:#f2f0ff}
+/* ---- ドリンク・フードメニュー ---- */
+body[data-page="menu"]{--colorPrimary:#f2f0ff;--colorSecondary:#5ff0ff;--borderPrimary:#b46cff;--borderSecondary:#b46cff;--buttonBgPrimary:rgba(20,10,40,.6);--colorQuaternary:#e3c8ff;--bgSecondary:#7b3dff;--colorTertiary:#fff}
+body[data-page="menu"] .menu__bg{display:none}
+body[data-page="menu"] .menu__content{background:rgba(20,10,40,.6);border:2px solid #b46cff;border-radius:14px;box-shadow:0 0 14px #b46cff,inset 0 0 18px rgba(0,220,255,.15)}
+body[data-page="menu"] .menu__tabs--parent--home a,body[data-page="menu"] .menu__tabs--parent--item,body[data-page="menu"] .menu__tabs--child--item{border:1px solid #b46cff;border-radius:10px}
+body[data-page="menu"] .menu__tabs--parent--item.active,body[data-page="menu"] .menu__tabs--child--item.active{background:linear-gradient(90deg,#7b3dff,#00c2ff);box-shadow:0 0 12px #b46cff}
+body[data-page="menu"] .menu__head--heading2{text-shadow:0 0 10px rgba(180,108,255,.9)}
