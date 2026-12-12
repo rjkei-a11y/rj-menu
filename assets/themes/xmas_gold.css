@@ -1,0 +1,29 @@
+@charset "UTF-8";
+/* デザイン：クリスマス（ホワイト×ゴールド）（管理画面「トップ設定」→「デザイン」で選択）
+   飾りの画像は assets/themes/xmas_gold/ にある4枚（左上・右上・左下・右下）。
+   飾りは画面に固定した背景なので、写真や文字の上には重ならない。
+   左下・右下の飾りはトップページだけに出す（一覧やメニューでは名前や文字に重なって読みにくいため） */
+html{background:linear-gradient(rgba(252,248,241,.6),rgba(252,248,241,.6)),url(../rain_bg.jpg) center/cover fixed !important}
+body,body[data-page="menu"]{background:transparent !important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:url(xmas_gold/tl.webp) left top/auto 36vh no-repeat,url(xmas_gold/tr.webp) right top/auto 46vh no-repeat}
+body[data-page="top"]::before{
+ background:url(xmas_gold/tl.webp) left top/auto 36vh no-repeat,url(xmas_gold/tr.webp) right top/auto 46vh no-repeat,
+ url(xmas_gold/bl.webp) left bottom/auto 13vh no-repeat,url(xmas_gold/br.webp) right bottom/auto 13vh no-repeat}
+@media (orientation:landscape){
+ body::before{background-size:auto 52vh,auto 70vh}
+ body[data-page="top"]::before{background-size:auto 52vh,auto 70vh,auto 24vh,auto 22vh}
+}
+header .logo a{background:linear-gradient(180deg,#d9c08a 0%,#a8874a 45%,#e3cc95 60%,#8f7038 100%);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+header .logo{filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 8px rgba(255,255,255,.9))}
+@media (orientation:portrait){body::before,body[data-page="top"]::before{background-size:auto 30vh,auto 42vh,auto 13vh,auto 13vh}}
+.linkWrap li a{background:linear-gradient(180deg,#b39966,#9e844f) !important;border:1px solid rgba(255,255,255,.85) !important;border-radius:16px !important;box-shadow:0 6px 16px rgba(110,85,35,.28),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.staffList-item .rankingThum{border:2px solid #c8ac6c;box-shadow:0 4px 12px rgba(110,85,35,.2)}
+.slider{border:2px solid #c8ac6c;box-shadow:0 8px 22px rgba(110,85,35,.2)}
+.nomalBtn a{background:linear-gradient(180deg,#b39966,#9e844f) !important;border-radius:16px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.systemList{border-radius:16px;box-shadow:0 8px 22px rgba(110,85,35,.25);border:1px solid rgba(255,255,255,.8)}
+/* ---- ドリンク・フードメニュー ---- */
+body[data-page="menu"] .menu__bg{display:none}
+body[data-page="menu"] .menu__content{background:rgba(255,253,248,.92) !important;border:1px solid #c8ac6c;border-radius:14px;box-shadow:0 8px 24px rgba(110,85,35,.18)}
+body[data-page="menu"] .menu__tabs--parent--home a,body[data-page="menu"] .menu__tabs--parent--item,body[data-page="menu"] .menu__tabs--child--item{border-radius:10px;background:rgba(255,255,255,.85);color:#8f7440;border:1px solid #d9c590}
+body[data-page="menu"] .menu__tabs--parent--item.active,body[data-page="menu"] .menu__tabs--child--item.active{background:linear-gradient(180deg,#b39966,#9e844f);color:#fff;border-color:#fff;box-shadow:0 4px 10px rgba(110,85,35,.3)}
