@@ -577,6 +577,27 @@
    "instagram_qr": "",
    "visible": true,
    "table_name": "臣"
+  },
+  {
+   "id": 25,
+   "slug": "staff25",
+   "name": "雪",
+   "name_en": "",
+   "position": "",
+   "thumb": "",
+   "photos": [
+    "uploads/1797061828180-bonzg0.jpeg"
+   ],
+   "birthday": "",
+   "age": "",
+   "height": "",
+   "blood": "",
+   "birthplace": "",
+   "hobby": "",
+   "message": "",
+   "instagram_qr": "",
+   "visible": true,
+   "table_name": "雪"
   }
  ]
 }
