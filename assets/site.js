@@ -151,11 +151,11 @@
     const fresh = r && (r.updatedAt || 0) >= since;
     // 出勤済み（内勤が早出の印を付けた・接客中）の人は、出勤時間を出さない
     const arrived = !!(fresh && r.arrived && r.arrived[name]);
-    // 半休：時間も「半休」も出さず、22:30まで写真を少し暗くして「まだいない」ことだけ分かるようにする。
-    // 22:30を過ぎる（または出勤済みの印が付く）と、他の人と同じ明るさに戻る
+    // 半休：時間も「半休」も出さず、写真を少し暗くして「まだいない」ことだけ分かるようにする。
+    // 初回は60分制なので、出勤（22:30）の60分前＝21:30から通常の明るさに戻す（出勤済みの印が付いた時も戻る）
     if (status === 'half_off' && !arrived) {
       const t = (fresh && r.times && r.times[name]) || '22:30';
-      return isPast(t) ? { time: '' } : { time: '', pending: true };
+      return isPast(addMinutes(t, -HALF_OFF_LEAD_MIN)) ? { time: '' } : { time: '', pending: true };
     }
     if (cfg.show_shift === false || arrived) return { time: '' };
     // 卓管理アプリが公開している今日の時刻（通常の出勤時間・同伴を反映済み）を優先。
@@ -164,6 +164,14 @@
     const time = today || data.shiftStart[name] || '';
     // 出勤時刻を過ぎたら時間は出さない
     return { time: time && !isPast(time) ? time : '' };
+  }
+
+  const HALF_OFF_LEAD_MIN = 60; // 半休の人を明るくするのは出勤の何分前か（初回60分制に合わせる）
+  function addMinutes(hhmm, d) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm);
+    if (!m) return hhmm;
+    const t = (((Number(m[1]) * 60 + Number(m[2]) + d) % 1440) + 1440) % 1440;
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
   }
 
   // 深夜営業を考慮した比較（0〜5時台は前日の続きとして24時以降に回す）。JST固定
