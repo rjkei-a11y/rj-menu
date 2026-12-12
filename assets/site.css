@@ -121,3 +121,7 @@ header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10
 }
 .staffList-item.is-off .offLabel { display: block; }
 .staffList-item.is-off .name { color: #6f8ea8; }
+/* 半休でまだ来ていない：文字は出さず、写真を少し暗くするだけ（お休みの水色とは別の見え方）。来たら元の明るさに戻る */
+.rankingThum img, .slider img { transition: filter .6s; }
+.staffList-item.is-pending .rankingThum img, article.is-pending .slider img { filter: brightness(.6) saturate(.75); }
+.staffList-item.is-pending .name { opacity: .6; }

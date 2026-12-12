@@ -139,7 +139,7 @@
     return start - JST;
   }
 
-  // スタッフ1人分の本日の状態：{ off: true } / { time: '20:30', note: '半休' } / null（不明）
+  // スタッフ1人分の本日の状態：{ off: true } / { time: '20:30' } / { time: '', pending: true }（半休でまだ来ていない）/ null（不明）
   function attendanceOf(s, cfg, data) {
     const name = s.table_name;
     if (!name || !data.names.includes(name)) return null;
@@ -147,15 +147,21 @@
     const entry = data.dayStatus[name];
     const status = entry && (entry.timestamp || 0) >= since ? entry.status : null;
     if (status === 'off' || status === 'paid_off') return { off: true };
-    // 卓管理アプリが公開している今日の時刻（通常の出勤時間・同伴・半休を反映済み）を優先。
-    // 今日分が無ければ出勤時間管理シートの時間。同伴・半休かどうかは表示せず、出勤時間として見せる
-    if (cfg.show_shift === false) return { time: '' };
     const r = data.ready;
     const fresh = r && (r.updatedAt || 0) >= since;
     // 出勤済み（内勤が早出の印を付けた・接客中）の人は、出勤時間を出さない
-    if (fresh && r.arrived && r.arrived[name]) return { time: '' };
+    const arrived = !!(fresh && r.arrived && r.arrived[name]);
+    // 半休：時間も「半休」も出さず、22:30まで写真を少し暗くして「まだいない」ことだけ分かるようにする。
+    // 22:30を過ぎる（または出勤済みの印が付く）と、他の人と同じ明るさに戻る
+    if (status === 'half_off' && !arrived) {
+      const t = (fresh && r.times && r.times[name]) || '22:30';
+      return isPast(t) ? { time: '' } : { time: '', pending: true };
+    }
+    if (cfg.show_shift === false || arrived) return { time: '' };
+    // 卓管理アプリが公開している今日の時刻（通常の出勤時間・同伴を反映済み）を優先。
+    // 今日分が無ければ出勤時間管理シートの時間。同伴かどうかは表示せず、出勤時間として見せる
     const today = fresh && r.times ? r.times[name] : '';
-    const time = today || (status === 'half_off' ? '22:30' : data.shiftStart[name] || '');
+    const time = today || data.shiftStart[name] || '';
     // 出勤時刻を過ぎたら時間は出さない
     return { time: time && !isPast(time) ? time : '' };
   }
@@ -174,6 +180,7 @@
       const a = attendanceOf(s, cfg, data);
       document.querySelectorAll(`[data-staff="${CSS.escape(s.slug)}"]`).forEach((node) => {
         node.classList.toggle('is-off', !!(a && a.off));
+        node.classList.toggle('is-pending', !!(a && a.pending));
         const badge = node.querySelector('.js-attendance');
         if (!badge) return;
         badge.className = 'attendance js-attendance' + (a && a.off ? ' is-off' : '');
