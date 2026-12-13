@@ -139,7 +139,8 @@
     return start - JST;
   }
 
-  // スタッフ1人分の本日の状態：{ off: true } / { time: '20:30' } / { time: '', pending: true }（半休でまだ来ていない）/ null（不明）
+  // スタッフ1人分の本日の状態：{ off: true } / { time: '20:30', pending: true } / { time: '' } / null（不明）
+  // pending＝出勤まで60分より先（写真を少し暗くする）。初回は60分制なので、出勤の60分前からは通常の明るさで見せる
   function attendanceOf(s, cfg, data) {
     const name = s.table_name;
     if (!name || !data.names.includes(name)) return null;
@@ -151,22 +152,22 @@
     const fresh = r && (r.updatedAt || 0) >= since;
     // 出勤済み（内勤が早出の印を付けた・接客中）の人は、出勤時間を出さない
     const arrived = !!(fresh && r.arrived && r.arrived[name]);
-    // 半休：時間も「半休」も出さず、写真を少し暗くして「まだいない」ことだけ分かるようにする。
-    // 初回は60分制なので、出勤（22:30）の60分前＝21:30から通常の明るさに戻す（出勤済みの印が付いた時も戻る）
+    const soon = (t) => isPast(addMinutes(t, -LEAD_MIN)); // 出勤の60分前を過ぎたか
+    // 半休：時間も「半休」も出さず、写真の明るさだけで「まだいない」ことが分かるようにする（出勤済みの印が付いた時も戻る）
     if (status === 'half_off' && !arrived) {
       const t = (fresh && r.times && r.times[name]) || '22:30';
-      return isPast(addMinutes(t, -HALF_OFF_LEAD_MIN)) ? { time: '' } : { time: '', pending: true };
+      return soon(t) ? { time: '' } : { time: '', pending: true };
     }
     if (cfg.show_shift === false || arrived) return { time: '' };
     // 卓管理アプリが公開している今日の時刻（通常の出勤時間・同伴を反映済み）を優先。
     // 今日分が無ければ出勤時間管理シートの時間。同伴かどうかは表示せず、出勤時間として見せる
     const today = fresh && r.times ? r.times[name] : '';
     const time = today || data.shiftStart[name] || '';
-    // 出勤時刻を過ぎたら時間は出さない
-    return { time: time && !isPast(time) ? time : '' };
+    // 出勤時刻を過ぎたら時間は出さない。出勤まで60分より先なら写真を少し暗くする
+    return { time: time && !isPast(time) ? time : '', pending: !!time && !soon(time) };
   }
 
-  const HALF_OFF_LEAD_MIN = 60; // 半休の人を明るくするのは出勤の何分前か（初回60分制に合わせる）
+  const LEAD_MIN = 60; // 出勤の何分前から通常の明るさにするか（初回60分制に合わせる。滞在中に出勤すれば写真指名できるため）
   function addMinutes(hhmm, d) {
     const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm);
     if (!m) return hhmm;
