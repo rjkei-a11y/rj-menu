@@ -96,7 +96,7 @@ header .logo img { width: auto; max-width: 200px; height: auto; margin-right: 10
 .nomalBtn a:hover { color: #fff; opacity: .85; }
 
 @media only screen and (max-width: 768px) {
-  .staffPhotoListWrap, .profileWrap { width: 100%; }
+  /* スタッフ詳細は元サイトと同じく、スマホでも「写真（左）＋プロフィール（右）」の横並びのまま */
   header .logo img { max-width: 160px; }
 }
 
