@@ -44,7 +44,55 @@
     return JSON.parse(utf8b64(f.content));
   }
 
+  // ---------- 写真の変更履歴 ----------
+  // 読み込んだ時点（＝前回公開した状態）の写真を覚えておき、「保存して公開」の時に差があれば履歴に残す。
+  // 写真指名の増減を写真の変更前後で比べる分析に使う（スタッフごとの photo_history）
+  const photoKey = (s) => String(s.id);
+  function photoSnapshot() {
+    const m = new Map();
+    for (const s of state.site.staff) m.set(photoKey(s), { thumb: s.thumb || '', photos: (s.photos || []).slice() });
+    return m;
+  }
+  function jstStamp() {
+    const d = new Date(Date.now() + 9 * 3600000);
+    return d.toISOString().slice(0, 19) + '+09:00';
+  }
+  function stampPhotoHistory() {
+    const base = state.photoBase || new Map();
+    const at = jstStamp();
+    const added = [];
+    for (const s of state.site.staff) {
+      const b = base.get(photoKey(s));
+      const now = { thumb: s.thumb || '', photos: s.photos || [] };
+      const entries = [];
+      if (!b) {
+        if (now.thumb || now.photos.length) entries.push({ at, kind: 'new', to: now.thumb || now.photos[0] || '' });
+      } else {
+        if (b.thumb !== now.thumb) entries.push({ at, kind: 'thumb', from: b.thumb, to: now.thumb });
+        if (b.photos.join('\n') !== now.photos.join('\n')) entries.push({ at, kind: 'photos', from: b.photos.slice(), to: now.photos.slice() });
+      }
+      if (!entries.length) continue;
+      s.photo_history = (s.photo_history || []).concat(entries);
+      added.push([s, entries.length]);
+    }
+    return added;
+  }
+  function unstampPhotoHistory(added) {
+    for (const [s, n] of added) s.photo_history.splice(s.photo_history.length - n, n);
+  }
+
   async function publish() {
+    const added = stampPhotoHistory();
+    try {
+      await publishFiles();
+    } catch (e) {
+      unstampPhotoHistory(added); // 保存に失敗したら記録も取り消す（やり直した時に二重にならないように）
+      throw e;
+    }
+    state.photoBase = photoSnapshot();
+  }
+
+  async function publishFiles() {
     const ref = await gh('GET', `/git/ref/heads/${BRANCH}`);
     const head = await gh('GET', `/git/commits/${ref.object.sha}`);
     const tree = [];
@@ -164,6 +212,7 @@
     try {
       $('#login-err').textContent = '読み込み中…';
       [state.data, state.site] = await Promise.all([loadJson(DATA_PATH), loadJson(SITE_PATH)]);
+      state.photoBase = photoSnapshot();
     } catch (e) {
       localStorage.removeItem('menu_gh_token');
       return showLogin(e.message);
@@ -660,6 +709,41 @@
     toast('追加しました。写真とプロフィールを入力してください。', false, 3000);
   });
 
+  // 写真の変更履歴（新しい順）。「保存して公開」した時に自動で記録される
+  function photoHistoryCard(s) {
+    const fmt = (at) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(at || '');
+      return m ? `${m[1]}/${m[2]}/${m[3]}${m[4] ? ` ${m[4]}:${m[5]}` : ''}` : esc(at);
+    };
+    const img = (x) => (x ? `<img src="${esc(imgSrc(x))}" alt="" loading="lazy">` : '<span class="ph-none">なし</span>');
+    const LABEL = { thumb: '一覧用の写真', photos: '詳細ページの写真', new: '登録' };
+    const rows = (s.photo_history || []).slice().reverse().map((h) => {
+      let body;
+      if (h.kind === 'photos') {
+        const from = h.from || []; const to = h.to || [];
+        const add = to.filter((x) => !from.includes(x)); const del = from.filter((x) => !to.includes(x));
+        const what = [add.length ? `追加 ${add.length}枚` : '', del.length ? `削除 ${del.length}枚` : '', !add.length && !del.length ? '並び替え' : ''].filter(Boolean).join('・');
+        body = `<span class="ph-what">${what}（${from.length}枚 → ${to.length}枚）</span><span class="ph-imgs">${add.map(img).join('')}</span>`;
+      } else if (h.kind === 'thumb' && h.estimated && !h.from) {
+        body = `<span class="ph-imgs">${img(h.to)}</span><span class="ph-what">元サイトに掲載（それ以前の写真は不明）</span>`;
+      } else if (h.kind === 'thumb') {
+        body = `<span class="ph-imgs">${img(h.from)}<span class="ph-arrow">→</span>${img(h.to)}</span>`;
+      } else {
+        body = `<span class="ph-imgs">${img(h.to)}</span>`;
+      }
+      const note = h.estimated ? '<span class="ph-est" title="元サイトの画像ファイル名の日付から推定">目安</span>' : '';
+      return `<li><span class="ph-date">${fmt(h.at)}${note}</span><span class="ph-kind">${LABEL[h.kind] || esc(h.kind)}</span>${body}</li>`;
+    }).join('');
+    const base = state.photoBase && state.photoBase.get(photoKey(s));
+    const pending = base && (base.thumb !== (s.thumb || '') || base.photos.join('\n') !== (s.photos || []).join('\n'));
+    return `<div class="card">
+        <h2>写真の変更履歴</h2>
+        <p class="help">写真を変えて「保存して公開」すると、日時が自動で記録されます（写真指名の増減を、写真の変更前後で比べる時に使います）。「目安」は、元サイトの画像ファイル名の日付から推定した日です。</p>
+        ${pending ? '<p class="ph-pending">未保存の写真の変更があります。「保存して公開」した日時で記録されます。</p>' : ''}
+        ${rows ? `<ul class="ph-list">${rows}</ul>` : '<p class="muted">記録はまだありません。</p>'}
+      </div>`;
+  }
+
   function renderStaffEditor() {
     const ed = $('#staff-editor');
     const s = state.staffSel != null && findStaff(state.staffSel);
@@ -723,6 +807,8 @@
             </div>`).join('')}
         </div>
       </div>
+
+      ${photoHistoryCard(s)}
 
       <div class="card">
         <h2>Instagram QRコード</h2>

@@ -105,3 +105,16 @@ table.items .taxed{font-size:12px;color:#888;white-space:nowrap}
 .slide img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:4px;background:#eee;display:block}
 .slide__ops{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:#666}
 .slides-ttl .spacer,.slide__ops .spacer{flex:1}
+
+/* 写真の変更履歴（スタッフ編集） */
+.ph-list{list-style:none;margin:8px 0 0;padding:0}
+.ph-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid #eee;font-size:13px}
+.ph-date{min-width:128px;font-variant-numeric:tabular-nums;color:#333}
+.ph-kind{min-width:110px;color:#666}
+.ph-what{color:#444}
+.ph-imgs{display:flex;align-items:center;gap:4px}
+.ph-imgs img{width:40px;height:60px;object-fit:cover;border-radius:3px;background:#eee}
+.ph-arrow{color:#999;margin:0 2px}
+.ph-none{display:inline-flex;align-items:center;justify-content:center;width:40px;height:60px;border-radius:3px;background:#f1f1f1;color:#aaa;font-size:11px}
+.ph-est{margin-left:6px;padding:1px 6px;border-radius:999px;background:#fff4d6;color:#a07a14;font-size:11px}
+.ph-pending{margin:6px 0;padding:6px 10px;border-radius:6px;background:#fff7e0;color:#8a6a10;font-size:13px}
