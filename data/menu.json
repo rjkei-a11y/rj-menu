@@ -11,7 +11,8 @@
    "top_slides": [
     "uploads/menu_top_01.jpg",
     "uploads/menu_top_02.jpg",
-    "uploads/menu_top_03.jpg",
+    "uploads/menu_top_redflowers_v4.jpg",
+    "uploads/menu_top_03_gold.jpg",
     "uploads/menu_top_04.jpg"
    ]
   }
@@ -1026,6 +1027,85 @@
        "id": 103,
        "image": "uploads/rouis13_magnum.jpg",
        "name": "rouis13_magnum",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 242,
+   "slug": "imperial",
+   "name": "インペリアル",
+   "visible": true,
+   "hidden_stores": [],
+   "children": [
+    {
+     "id": 243,
+     "slug": "imperial-collection",
+     "name": "インペリアルコレクション",
+     "heading": "IMPERIAL COLLECTION",
+     "type": "image",
+     "cols": 3,
+     "width": 100,
+     "text_style": "list",
+     "text_heading": "",
+     "text_note": "",
+     "visible": true,
+     "hidden_stores": [],
+     "items": [
+      {
+       "id": 236,
+       "image": "uploads/imperial_ruby.jpg",
+       "name": "imperial_ruby",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      },
+      {
+       "id": 237,
+       "image": "uploads/imperial_sapphire.jpg",
+       "name": "imperial_sapphire",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      },
+      {
+       "id": 238,
+       "image": "uploads/imperial_pink.jpg",
+       "name": "imperial_pink",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      },
+      {
+       "id": 239,
+       "image": "uploads/imperial_black.jpg",
+       "name": "imperial_black",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      },
+      {
+       "id": 240,
+       "image": "uploads/imperial_redflowers_v2.jpg",
+       "name": "imperial_redflowers",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      },
+      {
+       "id": 241,
+       "image": "uploads/imperial_cognac_v2.jpg",
+       "name": "imperial_cognac",
        "note": "",
        "prices": [],
        "stores": [],
