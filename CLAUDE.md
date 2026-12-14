@@ -36,4 +36,5 @@ R&J（RAIN GROUP）の店舗サイト（トップ・料金システム・スタ�
   - rj-table 側を変えるときは、その repo の CLAUDE.md に従い、オーナーの許可を得てから main に push する。
 - デザインは `assets/themes/{key}.css`、`{key}.jpg`、`themes.json`。ドリンクメニュー用のルールは `body[data-page="menu"]` の下に書く。
 - 見た目の変更は、Playwright でスマホ幅・タブレット（横）の両方を確認してから公開する。
+- CSS・JS を変えたら、各 HTML の `?v=日付` を新しくする（スマホのブラウザが古いファイルを最大10分ほど使い続けるため）。
 - コミットは `-c user.name=rjkei-a11y -c user.email=rjkei-a11y@users.noreply.github.com` で行う。
