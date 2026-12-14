@@ -61,16 +61,7 @@
    "message": "飲みたがりです。",
    "instagram_qr": "uploads/staff/rj_sosuke_qr.jpeg",
    "visible": true,
-   "table_name": "蒼介",
-   "photo_history": [
-    {
-     "at": "2026-07-05",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20260705_Sosuke_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "蒼介"
   },
   {
    "id": 2,
@@ -93,16 +84,7 @@
    "message": "",
    "instagram_qr": "uploads/staff/rj_ryo_qr.jpeg",
    "visible": true,
-   "table_name": "稜",
-   "photo_history": [
-    {
-     "at": "2026-11-11",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261111_Ryo_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "稜"
   },
   {
    "id": 3,
@@ -125,16 +107,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "波瑠",
-   "photo_history": [
-    {
-     "at": "2026-11-17",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261117_Haru_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "波瑠"
   },
   {
    "id": 4,
@@ -157,16 +130,7 @@
    "message": "",
    "instagram_qr": "uploads/staff/rj_haruya_qr.jpeg",
    "visible": true,
-   "table_name": "ハルヤ",
-   "photo_history": [
-    {
-     "at": "2026-12-09",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261209_Haruya_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "ハルヤ"
   },
   {
    "id": 5,
@@ -188,16 +152,7 @@
    "message": "お店で1番大きいです！",
    "instagram_qr": "uploads/staff/rj_hirokiigarashi_qr.jpg",
    "visible": true,
-   "table_name": "ひろき",
-   "photo_history": [
-    {
-     "at": "2026-11-15",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261115_Hiroki-Igarashi_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "ひろき"
   },
   {
    "id": 6,
@@ -220,16 +175,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "翼",
-   "photo_history": [
-    {
-     "at": "2026-07-16",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20260716_tsubasa_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "翼"
   },
   {
    "id": 7,
@@ -252,16 +198,7 @@
    "message": "",
    "instagram_qr": "uploads/staff/sclass_jesse_qr.jpg",
    "visible": true,
-   "table_name": "JESSE",
-   "photo_history": [
-    {
-     "at": "2026-08-22",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20260822_JESSE_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "JESSE"
   },
   {
    "id": 8,
@@ -284,16 +221,7 @@
    "message": "",
    "instagram_qr": "uploads/staff/naru_qr.jpeg",
    "visible": true,
-   "table_name": "成",
-   "photo_history": [
-    {
-     "at": "2026-12-02",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261202_Naru-Zettai_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "成"
   },
   {
    "id": 9,
@@ -316,16 +244,7 @@
    "message": "楽しい初回の時間にしよー！",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "永愛",
-   "photo_history": [
-    {
-     "at": "2026-12-05",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261205_Toa_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "永愛"
   },
   {
    "id": 10,
@@ -348,16 +267,7 @@
    "message": "",
    "instagram_qr": "uploads/staff/asuka-kyouka_qr.jpeg",
    "visible": true,
-   "table_name": "明日華",
-   "photo_history": [
-    {
-     "at": "2026-10-20",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261020_Asuka-Kyouka_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "明日華"
   },
   {
    "id": 11,
@@ -380,16 +290,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "風磨",
-   "photo_history": [
-    {
-     "at": "2026-07-04",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20260704_Haruto_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "風磨"
   },
   {
    "id": 12,
@@ -412,8 +313,7 @@
    "message": "みどりじゃないよ、ゆかりだよ",
    "instagram_qr": "uploads/staff/rj_yukari_qr.jpeg",
    "visible": true,
-   "table_name": "縁",
-   "photo_history": []
+   "table_name": "縁"
   },
   {
    "id": 13,
@@ -436,16 +336,7 @@
    "message": "INTJ建築家、敏腕マネージャー",
    "instagram_qr": "uploads/staff/shomaru_qr.jpg",
    "visible": true,
-   "table_name": "翔丸",
-   "photo_history": [
-    {
-     "at": "2026-12-02",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261202_Shomaru_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "翔丸"
   },
   {
    "id": 14,
@@ -467,22 +358,7 @@
    "message": "楽しい時間にしましょ！",
    "instagram_qr": "uploads/staff/kaito-namikaze_qr.jpg",
    "visible": true,
-   "table_name": "海斗",
-   "photo_history": [
-    {
-     "at": "2026-12-08",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261208_Kaito-Namikaze_00.jpg",
-     "estimated": true
-    },
-    {
-     "at": "2026-12-13T20:10:53+09:00",
-     "kind": "thumb",
-     "from": "uploads/staff/20261208_Kaito-Namikaze_00.jpg",
-     "to": "uploads/1797160242960-itcw36.jpeg"
-    }
-   ]
+   "table_name": "海斗"
   },
   {
    "id": 15,
@@ -505,16 +381,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "天音",
-   "photo_history": [
-    {
-     "at": "2026-10-06",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261006_Amane-Ouka_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "天音"
   },
   {
    "id": 16,
@@ -535,8 +402,7 @@
    "message": "",
    "instagram_qr": "uploads/staff/sclass_karuma_qr.jpeg",
    "visible": true,
-   "table_name": "カルマ",
-   "photo_history": []
+   "table_name": "カルマ"
   },
   {
    "id": 17,
@@ -558,16 +424,7 @@
    "message": "",
    "instagram_qr": "uploads/staff/kira_qr.jpg",
    "visible": true,
-   "table_name": "綺羅",
-   "photo_history": [
-    {
-     "at": "2026-10-04",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261004_Kira_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "綺羅"
   },
   {
    "id": 18,
@@ -588,8 +445,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "つかさ",
-   "photo_history": []
+   "table_name": "つかさ"
   },
   {
    "id": 19,
@@ -611,16 +467,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "りおん",
-   "photo_history": [
-    {
-     "at": "2026-11-11",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261111_Rion_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "りおん"
   },
   {
    "id": 23,
@@ -643,16 +490,7 @@
    "message": "アオハルって読みます🌸",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "雅",
-   "photo_history": [
-    {
-     "at": "2026-09-12",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20260912_Miyabi-Aoharu_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "雅"
   },
   {
    "id": 20,
@@ -674,16 +512,7 @@
    "message": "めんそ〜れ",
    "instagram_qr": "uploads/staff/rj_neru_qr.jpg",
    "visible": true,
-   "table_name": "ねる",
-   "photo_history": [
-    {
-     "at": "2026-12-09",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261209_Neru_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "ねる"
   },
   {
    "id": 22,
@@ -704,8 +533,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "ジヌ",
-   "photo_history": []
+   "table_name": "ジヌ"
   },
   {
    "id": 21,
@@ -728,8 +556,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "旬",
-   "photo_history": []
+   "table_name": "旬"
   },
   {
    "id": 24,
@@ -750,16 +577,7 @@
    "message": "",
    "instagram_qr": "",
    "visible": true,
-   "table_name": "臣",
-   "photo_history": [
-    {
-     "at": "2026-12-03",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20261203_Omi_00.jpg",
-     "estimated": true
-    }
-   ]
+   "table_name": "臣"
   },
   {
    "id": 25,
@@ -767,8 +585,11 @@
    "name": "雪",
    "name_en": "YUKI",
    "position": "",
-   "thumb": "",
-   "photos": [],
+   "thumb": "uploads/1797243765997-sitoee.jpg",
+   "photos": [
+    "uploads/1797243543687-2afubm.jpg",
+    "uploads/1797243543758-f19u2f.jpg"
+   ],
    "birthday": "2000-01-18",
    "age": "",
    "height": "175",
@@ -778,22 +599,7 @@
    "message": "",
    "instagram_qr": "uploads/1797160060718-rzxp97.jpeg",
    "visible": true,
-   "table_name": "雪",
-   "photo_history": [
-    {
-     "at": "2026-12-12T16:50:57+09:00",
-     "kind": "new",
-     "to": "uploads/1797061828180-bonzg0.jpeg"
-    },
-    {
-     "at": "2026-12-13T19:22:00+09:00",
-     "kind": "photos",
-     "from": [
-      "uploads/1797061828180-bonzg0.jpeg"
-     ],
-     "to": []
-    }
-   ]
+   "table_name": "雪"
   }
  ]
 }
