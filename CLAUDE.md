@@ -27,6 +27,7 @@ R&J（RAIN GROUP）の店舗サイト（トップ・料金システム・スタ�
 - `data/site.json` と `data/menu.json` は管理画面からも直接コミットされる。
   - push の前に必ず `git fetch` と `git rebase origin/main` をする。
   - JSON は `indent=1`、`ensure_ascii=False` で書く（差分を小さく保つため）。
+- 管理画面は、開いた時点の data ファイルの版を覚えておき、保存の直前に他で更新されていたら保存を止める（古い画面からの上書き防止。2026-12-14 に古い画面からの保存でインペリアルタブや写真の変更履歴が消えたため）。
 - 管理画面が `usedImages()` に含めない画像は公開時に送られない。新しい画像の項目を足したら `usedImages()` にも足す。
 - 卓管理アプリ（rjkei-a11y/rj-table）とは Firebase RTDB 経由で連動している。
   - 使っているデータ：`staff`、`staffDayStatus`、`staffShiftStart`、`publicReadyTime`。

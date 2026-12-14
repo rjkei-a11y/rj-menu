@@ -19,6 +19,7 @@
     staffSel: null,    // 選択中スタッフID
     selected: null,    // 選択中カテゴリID
     pending: new Map(),// 未保存の画像: path -> { base64, url }
+    baseSha: {},       // 読み込んだ時点の data ファイルの版: path -> blob sha
     dirty: false,
   };
 
@@ -41,7 +42,20 @@
 
   async function loadJson(path) {
     const f = await gh('GET', `/contents/${path}?ref=${BRANCH}&t=${Date.now()}`);
+    state.baseSha[path] = f.sha; // 読み込んだ時点の版（保存前に、他で更新されていないかの確認に使う）
     return JSON.parse(utf8b64(f.content));
+  }
+
+  // 画面を開いたあとに、別の画面・別の人・Claude がデータを更新していないか確かめる。
+  // 古い画面のまま保存すると、その更新を消してしまうため（2026-12-14 に実際に起きた）
+  class StaleError extends Error {}
+  async function assertNotStale(commitSha) {
+    for (const path of [DATA_PATH, SITE_PATH]) {
+      const f = await gh('GET', `/contents/${path}?ref=${commitSha}`);
+      if (f.sha !== state.baseSha[path]) {
+        throw new StaleError('この画面を開いたあとに、別の画面からサイトが更新されています。このまま保存するとその更新を消してしまうため、保存を止めました。');
+      }
+    }
   }
 
   // ---------- 写真の変更履歴 ----------
@@ -94,8 +108,10 @@
 
   async function publishFiles() {
     const ref = await gh('GET', `/git/ref/heads/${BRANCH}`);
+    await assertNotStale(ref.object.sha);
     const head = await gh('GET', `/git/commits/${ref.object.sha}`);
     const tree = [];
+    const newSha = {};
     for (const [path, p] of state.pending) {
       if (!usedImages().has(path)) continue; // 追加後に削除された画像は送らない
       const blob = await gh('POST', '/git/blobs', { content: p.base64, encoding: 'base64' });
@@ -105,10 +121,12 @@
       const json = JSON.stringify(obj, null, 1) + '\n';
       const blob = await gh('POST', '/git/blobs', { content: b64utf8(json), encoding: 'base64' });
       tree.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
+      newSha[path] = blob.sha;
     }
     const newTree = await gh('POST', '/git/trees', { base_tree: head.tree.sha, tree });
     const commit = await gh('POST', '/git/commits', { message: 'サイトを更新（管理画面）', tree: newTree.sha, parents: [ref.object.sha] });
     await gh('PATCH', `/git/refs/heads/${BRANCH}`, { sha: commit.sha });
+    Object.assign(state.baseSha, newSha); // 続けて保存するときは、今保存した版が基準
   }
 
   function usedImages() {
@@ -235,6 +253,14 @@
       toast('保存しました。1〜2分ほどで公開ページに反映されます。', false, 5000);
     } catch (e) {
       btn.disabled = false;
+      if (e instanceof StaleError) {
+        toast(e.message, true, 15000);
+        if (confirm(e.message + '\n\n最新の内容を読み込み直しますか？\n（この画面で編集した内容は消えるので、必要ならメモしてから OK を押してください）')) {
+          state.dirty = false;
+          location.reload();
+        }
+        return;
+      }
       throw e;
     } finally {
       btn.textContent = '保存して公開';
