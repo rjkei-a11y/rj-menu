@@ -275,8 +275,10 @@ button {
 	position: relative;
 	margin-top: 4px;
 	font-family: var(--fontBebasRegular);
-	font-size: 52px;
+	font-size: clamp(28px, 9vw, 52px); /* スマホでは小さくして、左右の葉の飾りと重ならないように */
 	line-height: 1;
+	padding-left: 60px; /* 葉の飾りの分の場所を空ける */
+	padding-right: 60px;
 	border-top: 2px solid var(--borderPrimary);
 	border-bottom: 2px solid var(--borderPrimary);
 	;
