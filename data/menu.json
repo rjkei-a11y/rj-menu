@@ -918,6 +918,15 @@
        "visible": true
       },
       {
+       "id": 244,
+       "image": "uploads/twinkle_cats.jpg",
+       "name": "twinkle_cats",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      },
+      {
        "id": 92,
        "image": "uploads/hennessyparadis.jpg",
        "name": "hennessyparadis",
