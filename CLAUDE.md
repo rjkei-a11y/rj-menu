@@ -30,9 +30,10 @@ R&J（RAIN GROUP）の店舗サイト（トップ・料金システム・スタ�
 - 管理画面は、開いた時点の data ファイルの版を覚えておき、保存の直前に他で更新されていたら保存を止める（古い画面からの上書き防止。2026-12-14 に古い画面からの保存でインペリアルタブや写真の変更履歴が消えたため）。
 - 管理画面が `usedImages()` に含めない画像は公開時に送られない。新しい画像の項目を足したら `usedImages()` にも足す。
 - 卓管理アプリ（rjkei-a11y/rj-table）とは Firebase RTDB 経由で連動している。
-  - 使っているデータ：`staff`、`staffDayStatus`、`staffShiftStart`、`publicReadyTime`。
+  - 使っているデータ：`staff`、`staffDayStatus`、`staffShiftStart`、`publicReadyTime`、`staffShiftOverride`。
   - 出勤の60分前までは写真を少し暗くする（初回60分制のため）。
   - 半休は時間を出さない。
+  - 出勤時間未定（`staffShiftOverride` の `undetermined`）は時間を出さず、出勤済みになるまで写真を少し暗くする。シートの時間で代わりに表示しない。
   - 同伴は出勤時間として表示する。
   - rj-table 側を変えるときは、その repo の CLAUDE.md に従い、オーナーの許可を得てから main に push する。
 - デザインは `assets/themes/{key}.css`、`{key}.jpg`、`themes.json`。ドリンクメニュー用のルールは `body[data-page="menu"]` の下に書く。

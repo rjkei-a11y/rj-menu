@@ -111,14 +111,16 @@
     const load = async () => {
       try {
         const get = (path) => fetch(`${base}/${path}.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-        const [names, dayStatus, shiftStart, ready] = await Promise.all([
+        const [names, dayStatus, shiftStart, ready, shiftOverride] = await Promise.all([
           get('staff'), get('staffDayStatus'), get('staffShiftStart'), get('publicReadyTime').catch(() => null),
+          get('staffShiftOverride').catch(() => null),
         ]);
         applyAttendance(site, cfg, {
           names: Array.isArray(names) ? names : [],
           dayStatus: dayStatus || {},
           shiftStart: shiftStart || {},
           ready: ready || null,
+          shiftOverride: shiftOverride || {},
         });
       } catch (e) {
         console.warn('卓管理アプリの出勤情報を読み込めませんでした', e);
@@ -159,6 +161,10 @@
       return soon(t) ? { time: '' } : { time: '', pending: true };
     }
     if (cfg.show_shift === false || arrived) return { time: '' };
+    // 卓管理アプリで「出勤時間未定」にした人：時間は出さず、出勤済みになるまで写真を少し暗くしておく。
+    // 卓管理アプリが今日の時刻を公開していて、その中にこの人の時刻が無い時だけ（前日の消し忘れで暗くならないように）
+    const ov = data.shiftOverride && data.shiftOverride[name];
+    if (ov && ov.mode === 'undetermined' && fresh && r.times && !r.times[name]) return { time: '', pending: true };
     // 卓管理アプリが公開している今日の時刻（通常の出勤時間・同伴を反映済み）を優先。
     // 今日分が無ければ出勤時間管理シートの時間。同伴かどうかは表示せず、出勤時間として見せる
     const today = fresh && r.times ? r.times[name] : '';
