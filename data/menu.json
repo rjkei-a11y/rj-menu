@@ -1473,6 +1473,15 @@
        "visible": true
       },
       {
+       "id": 245,
+       "image": "uploads/rj_smirnoff_6shot.jpg",
+       "name": "rj_smirnoff_6shot",
+       "note": "",
+       "prices": [],
+       "stores": [],
+       "visible": true
+      },
+      {
        "id": 140,
        "image": "uploads/cocabomb_tower-1.jpg",
        "name": "cocabomb_tower-1",
