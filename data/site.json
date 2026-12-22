@@ -489,9 +489,12 @@
    "name": "カルマ",
    "name_en": "",
    "position": "",
-   "thumb": "uploads/staff/karuma_00_0.jpg",
+   "thumb": "uploads/staff/20261222_Karuma_00.jpg",
    "photos": [
-    "uploads/staff/karuma_01_0.jpg"
+    "uploads/staff/20261222_Karuma_00.jpg",
+    "uploads/staff/20261222_Karuma_01.jpg",
+    "uploads/staff/20261222_Karuma_02.jpg",
+    "uploads/staff/20261222_Karuma_03.jpg"
    ],
    "birthday": "1999-03-11",
    "age": "",
@@ -502,7 +505,28 @@
    "message": "",
    "instagram_qr": "uploads/staff/sclass_karuma_qr.jpeg",
    "visible": true,
-   "table_name": "カルマ"
+   "table_name": "カルマ",
+   "photo_history": [
+    {
+     "at": "2026-12-22T23:30:03+09:00",
+     "kind": "thumb",
+     "from": "uploads/staff/karuma_00_0.jpg",
+     "to": "uploads/staff/20261222_Karuma_00.jpg"
+    },
+    {
+     "at": "2026-12-22T23:30:03+09:00",
+     "kind": "photos",
+     "from": [
+      "uploads/staff/karuma_01_0.jpg"
+     ],
+     "to": [
+      "uploads/staff/20261222_Karuma_00.jpg",
+      "uploads/staff/20261222_Karuma_01.jpg",
+      "uploads/staff/20261222_Karuma_02.jpg",
+      "uploads/staff/20261222_Karuma_03.jpg"
+     ]
+    }
+   ]
   },
   {
    "id": 17,
