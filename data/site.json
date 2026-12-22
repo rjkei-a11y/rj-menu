@@ -360,38 +360,6 @@
    ]
   },
   {
-   "id": 11,
-   "slug": "rj_fuma",
-   "name": "風磨",
-   "name_en": "",
-   "position": "",
-   "thumb": "uploads/staff/20260704_Haruto_00.jpg",
-   "photos": [
-    "uploads/staff/rj_fuma_00.jpg",
-    "uploads/staff/fuma_01.jpg",
-    "uploads/staff/fuma_02.jpg"
-   ],
-   "birthday": "2001-02-22",
-   "age": "24",
-   "height": "178",
-   "blood": "A型",
-   "birthplace": "",
-   "hobby": "",
-   "message": "",
-   "instagram_qr": "",
-   "visible": true,
-   "table_name": "風磨",
-   "photo_history": [
-    {
-     "at": "2026-07-04",
-     "kind": "thumb",
-     "from": "",
-     "to": "uploads/staff/20260704_Haruto_00.jpg",
-     "estimated": true
-    }
-   ]
-  },
-  {
    "id": 12,
    "slug": "rj_yukari",
    "name": "縁",
